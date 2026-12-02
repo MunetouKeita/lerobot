@@ -41,11 +41,11 @@ LeRobot 公式の `AGENTS.md`（upstream の `CLAUDE.md` のリンク先）の�
 | `vla3dsg/prompting/` | プロンプト条件に従ってエピソードごとに指示文を差し替える（`prompt_condition.py`） |
 | `vla3dsg/envs/` | `lerobot-eval` のプラグインの環境タイプ `libero_vla3dsg`、自作スイートの登録（`custom_suites.py`）、自作タスクを作る処理（`custom_task_builder.py`: 配置範囲の書き換え・配置のサンプリングと除外・見え方の計測） |
 | `vla3dsg/custom_tasks/<スイート>/` | 自作タスク（BDDL・初期状態 `.pruned_init`・`tasks.json`・確認用の画像 `previews/overview.png`）。`--suite <スイート>` で評価できる |
-| `vla3dsg/demos/` | スクリプト制御（`scripted.py`: シミュレータの正解の位置を使った pick-and-place） |
+| `vla3dsg/scripted_demo/` | スクリプト制御（`scripted.py`: シミュレータの正解の位置を使った pick-and-place） |
 | `vla3dsg/visualization/` | ロールアウトの動画（`rollout_video.py`: agentview と手首カメラ、各タスク先頭 10 本＋失敗）、自作スイートの 6 視点の画像（`scene_overview.py`） |
 | `vla3dsg/scripts/` | `run_eval.py`: 評価と結果の保存、`make_custom_task.py`: 自作タスクの作成、`generate_demos.py`: デモの自動生成（`--check` でできるかの確認、`--report` で公式デモと比較）、`make_sg_dataset.py`: デモのデータセットの指示文に SG を加えたデータセットを作る、`extract_official_demos.py`: 公式デモから 1 タスクを取り出したデータセットを作る（自作のデモと結合して使う）、`summarize_results.py`: 条件の比較表、`show_conditions.py`: 評価前の確認資料、`make_demo_video.py`: テロップ付きデモ動画、`make_comparison_video.py`: ゼミ用の比較動画（並べ方は JSON）、`measure_inference.py`: 推論時間と GPU メモリ |
 | `vla3dsg/tests/test_<対象>.py` | モジュール単位のテスト（`test_envs.py`・`test_scene_graph.py`・`test_rollout_video.py`） |
-| `vla3dsg/results/<名前>/` | 1 実験分の結果。`README.md`・`summary.json`・`conditions.json`・`eval_info.json` は git 管理、`videos/` と `eval.log` は管理外（ゼミ報告 `results/seminar/<日付>/videos/` の比較動画だけは git 管理） |
+| `vla3dsg/results/<実験名>/` | 1 実験分の結果。実験名は `s<段階>-l<レベル>-<環境>`（例: `s1-l1-spatial`、`s2-l1-kitchen4`）、段階 0 は `s0-<環境>`、準備は `prep-<内容>`（段階とレベルは `progress_management.md` の「研究の組み立て」）。中は `README.md`・`run.sh`・`status.log`・`logs/`・`<モデル>/step<更新回数>/<タスク>/<条件>/`。`README.md`・`summary.json`・`conditions.json`・`eval_info.json` は git 管理、`videos/` とログは管理外。データの生成の記録は `results/demos/<データ名>/`、ゼミ報告は `results/seminar/<日付>/`（比較動画も git 管理） |
 | `vla3dsg/data/<名前>/` | 生成したデータセット（git 管理外）。生成の記録は `vla3dsg/results/demos/<名前>/` |
 | `vla3dsg/tmp/` | テスト・計測の使い捨て出力（git 管理外。いつ消してもよい） |
 | `vla3dsg/docs/` | 調査メモ（LIBERO のタスク定義、LeRobot の LIBERO の読み込み、LeRobot 本体のアーキテクチャ）、実行環境ごとの構成と使い方（`env_local.md`・`env_6000ada.md`・`env_6000pro.md`） |
@@ -101,13 +101,13 @@ git lfs install && git lfs pull                     # LeRobot のテスト用ア
 
 ```bash
 uv run python vla3dsg/tests/test_<対象>.py          # 本研究のモジュールテスト
-uv run python vla3dsg/scripts/run_eval.py --name baseline/xxx --suite libero_spatial,libero_goal --task-ids 0 5 --n-episodes 20 --annotated-video   # 評価（結果は results/<name>/）
-uv run python vla3dsg/scripts/run_eval.py --name zeroshot/hidden/base_short --suite vla3dsg_goal --task-ids 2 --n-episodes 20 --prompt-condition base_short --annotated-video   # プロンプト条件（settings.PROMPT_CONDITIONS）
+uv run python vla3dsg/scripts/run_eval.py --name prep-baseline --suite libero_spatial,libero_goal --task-ids 0 5 --n-episodes 20 --annotated-video   # 評価（結果は results/<name>/）
+uv run python vla3dsg/scripts/run_eval.py --name s0-goal/hidden/base_short --suite vla3dsg_goal --task-ids 2 --n-episodes 20 --prompt-condition base_short --annotated-video   # プロンプト条件（settings.PROMPT_CONDITIONS）
 uv run python vla3dsg/scripts/make_custom_task.py --suite vla3dsg_goal --name <タスク名> --base libero_goal/put_the_bowl_on_the_plate --language "<指示文>" --region <領域名>=x0,y0,x1,y1 --target <物体> --occluder <遮る物体>   # 自作タスク（--preview・--remove-object・--add-object・--copy-init・--min-distance は先頭の説明）
-uv run python vla3dsg/scripts/generate_demos.py --name <名前> --suite vla3dsg_goal_train --task-ids 0 1 2 3 --n-episodes 50   # デモの自動生成（設定は settings.DEMO_TASK_SPECS）
-uv run python vla3dsg/scripts/summarize_results.py --root zeroshot --scenes standard shuffle hidden hidden_decoy --names base base_short base_wrong   # シーン × 条件の比較表
-uv run python vla3dsg/scripts/show_conditions.py --suite vla3dsg_goal --out zeroshot/conditions   # 評価前の確認資料
-uv run python vla3dsg/scripts/make_demo_video.py --name baseline/xxx --keep-failures-only   # デモ動画と失敗動画だけを残す
+uv run python vla3dsg/scripts/generate_demos.py --name <名前> --suite vla3dsg_kitchen4 --task-ids 0 1 --n-episodes 50   # デモの自動生成（設定は settings.DEMO_TASK_SPECS）
+uv run python vla3dsg/scripts/summarize_results.py --root s0-goal --scenes standard shuffle hidden hidden_decoy --names base base_short base_wrong   # シーン × 条件の比較表
+uv run python vla3dsg/scripts/show_conditions.py --suite vla3dsg_goal --out s0-goal/conditions   # 評価前の確認資料
+uv run python vla3dsg/scripts/make_demo_video.py --name prep-baseline --keep-failures-only   # デモ動画と失敗動画だけを残す
 pre-commit run --all-files                          # Lint・フォーマット（ruff、typos、bandit など）
 ```
 
