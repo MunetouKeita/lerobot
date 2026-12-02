@@ -48,6 +48,7 @@ from vla3dsg.envs.custom_task_builder import (  # noqa: E402
     sample_init_state,
     set_goal_object,
     set_region_range,
+    set_region_yaw,
     too_close,
     visibility,
     visible_after_wait,
@@ -64,6 +65,7 @@ def main() -> None:
     )
     parser.add_argument("--language", help="ポリシーに渡す指示文")
     parser.add_argument("--region", action="append", default=[], help="<領域名>=x_min,y_min,x_max,y_max（複数可）")
+    parser.add_argument("--yaw", action="append", default=[], help="<領域名>=<向き（rad）>（固定物の向きを変える。複数可）")
     parser.add_argument("--remove-object", action="append", default=[], help="シーンから取り除く物体（例: akita_black_bowl_2。複数可）")
     parser.add_argument(
         "--add-object", action="append", default=[], help="シーンに足す物体 <物体>:<種類>=x_min,y_min,x_max,y_max（例: おとりのボウル。複数可）"
@@ -102,6 +104,9 @@ def main() -> None:
     for spec in args.region:
         region, values = spec.split("=")
         bddl = set_region_range(bddl, region, tuple(float(v) for v in values.split(",")))
+    for spec in args.yaw:
+        region, value = spec.split("=")
+        bddl = set_region_yaw(bddl, region, float(value))
     if args.goal_object:
         bddl = set_goal_object(bddl, args.goal_object)
 
@@ -177,6 +182,7 @@ def main() -> None:
             "init_states_file": f"{args.name}.pruned_init",
             "base": args.base,
             "regions": args.region,
+            **({"yaw": args.yaw} if args.yaw else {}),
             "official_init": args.copy_init,
             "goal_object": args.goal_object,
             "removed_objects": args.remove_object,

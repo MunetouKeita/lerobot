@@ -1,0 +1,285 @@
+{
+  "max_steps": 280,
+  "tasks": [
+    {
+      "name": "between_b1",
+      "language": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+      "bddl_file": "between_b1.bddl",
+      "init_states_file": "between_b1.pruned_init",
+      "base": "libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+      "regions": [],
+      "official_init": true,
+      "goal_object": null,
+      "removed_objects": [],
+      "added_objects": [],
+      "min_distance": null,
+      "visibility": {
+        "target": "akita_black_bowl_1",
+        "occluder": null,
+        "n_init": 50,
+        "n_rejected": 0,
+        "target_position_last": [
+          -0.061,
+          0.188,
+          0.97
+        ],
+        "visible_points_first": {
+          "agentview": 399,
+          "robot0_eye_in_hand": 160
+        }
+      }
+    },
+    {
+      "name": "between_b2",
+      "language": "pick up the black bowl next to the ramekin and place it on the plate",
+      "bddl_file": "between_b2.bddl",
+      "init_states_file": "between_b2.pruned_init",
+      "base": "libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+      "regions": [],
+      "official_init": true,
+      "goal_object": "akita_black_bowl_2",
+      "removed_objects": [],
+      "added_objects": [],
+      "min_distance": null,
+      "visibility": {
+        "target": "akita_black_bowl_2",
+        "occluder": null,
+        "n_init": 50,
+        "n_rejected": 0,
+        "target_position_last": [
+          -0.177,
+          0.326,
+          0.97
+        ],
+        "visible_points_first": {
+          "agentview": 400,
+          "robot0_eye_in_hand": 0
+        }
+      }
+    },
+    {
+      "name": "near_ramekin_b1",
+      "language": "pick up the black bowl next to the ramekin and place it on the plate",
+      "bddl_file": "near_ramekin_b1.bddl",
+      "init_states_file": "near_ramekin_b1.pruned_init",
+      "base": "libero_spatial/pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate",
+      "regions": [],
+      "official_init": true,
+      "goal_object": null,
+      "removed_objects": [],
+      "added_objects": [],
+      "min_distance": null,
+      "visibility": {
+        "target": "akita_black_bowl_1",
+        "occluder": null,
+        "n_init": 50,
+        "n_rejected": 0,
+        "target_position_last": [
+          -0.172,
+          0.317,
+          0.97
+        ],
+        "visible_points_first": {
+          "agentview": 399,
+          "robot0_eye_in_hand": 0
+        }
+      }
+    },
+    {
+      "name": "near_ramekin_b2",
+      "language": "pick up the black bowl next to the cookie box and place it on the plate",
+      "bddl_file": "near_ramekin_b2.bddl",
+      "init_states_file": "near_ramekin_b2.pruned_init",
+      "base": "libero_spatial/pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate",
+      "regions": [],
+      "official_init": true,
+      "goal_object": "akita_black_bowl_2",
+      "removed_objects": [],
+      "added_objects": [],
+      "min_distance": null,
+      "visibility": {
+        "target": "akita_black_bowl_2",
+        "occluder": null,
+        "n_init": 50,
+        "n_rejected": 0,
+        "target_position_last": [
+          0.144,
+          -0.082,
+          0.97
+        ],
+        "visible_points_first": {
+          "agentview": 399,
+          "robot0_eye_in_hand": 0
+        }
+      }
+    },
+    {
+      "name": "on_stove_b1",
+      "language": "pick up the black bowl on the stove and place it on the plate",
+      "bddl_file": "on_stove_b1.bddl",
+      "init_states_file": "on_stove_b1.pruned_init",
+      "base": "libero_spatial/pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate",
+      "regions": [],
+      "official_init": true,
+      "goal_object": null,
+      "removed_objects": [],
+      "added_objects": [],
+      "min_distance": null,
+      "visibility": {
+        "target": "akita_black_bowl_1",
+        "occluder": null,
+        "n_init": 50,
+        "n_rejected": 0,
+        "target_position_last": [
+          -0.252,
+          -0.157,
+          1.01
+        ],
+        "visible_points_first": {
+          "agentview": 400,
+          "robot0_eye_in_hand": 192
+        }
+      }
+    },
+    {
+      "name": "on_stove_b2",
+      "language": "pick up the black bowl on the wooden cabinet and place it on the plate",
+      "bddl_file": "on_stove_b2.bddl",
+      "init_states_file": "on_stove_b2.pruned_init",
+      "base": "libero_spatial/pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate",
+      "regions": [],
+      "official_init": true,
+      "goal_object": "akita_black_bowl_2",
+      "removed_objects": [],
+      "added_objects": [],
+      "min_distance": null,
+      "visibility": {
+        "target": "akita_black_bowl_2",
+        "occluder": null,
+        "n_init": 50,
+        "n_rejected": 0,
+        "target_position_last": [
+          0.038,
+          -0.271,
+          1.232
+        ],
+        "visible_points_first": {
+          "agentview": 235,
+          "robot0_eye_in_hand": 0
+        }
+      }
+    },
+    {
+      "name": "near_plate_b1",
+      "language": "pick up the black bowl next to the plate and place it on the plate",
+      "bddl_file": "near_plate_b1.bddl",
+      "init_states_file": "near_plate_b1.pruned_init",
+      "base": "libero_spatial/pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate",
+      "regions": [],
+      "official_init": true,
+      "goal_object": null,
+      "removed_objects": [],
+      "added_objects": [],
+      "min_distance": null,
+      "visibility": {
+        "target": "akita_black_bowl_1",
+        "occluder": null,
+        "n_init": 50,
+        "n_rejected": 0,
+        "target_position_last": [
+          0.019,
+          0.315,
+          0.97
+        ],
+        "visible_points_first": {
+          "agentview": 400,
+          "robot0_eye_in_hand": 0
+        }
+      }
+    },
+    {
+      "name": "near_plate_b2",
+      "language": "pick up the black bowl next to the ramekin and place it on the plate",
+      "bddl_file": "near_plate_b2.bddl",
+      "init_states_file": "near_plate_b2.pruned_init",
+      "base": "libero_spatial/pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate",
+      "regions": [],
+      "official_init": true,
+      "goal_object": "akita_black_bowl_2",
+      "removed_objects": [],
+      "added_objects": [],
+      "min_distance": null,
+      "visibility": {
+        "target": "akita_black_bowl_2",
+        "occluder": null,
+        "n_init": 50,
+        "n_rejected": 0,
+        "target_position_last": [
+          -0.169,
+          0.322,
+          0.97
+        ],
+        "visible_points_first": {
+          "agentview": 399,
+          "robot0_eye_in_hand": 0
+        }
+      }
+    },
+    {
+      "name": "on_cabinet_b1",
+      "language": "pick up the black bowl on the wooden cabinet and place it on the plate",
+      "bddl_file": "on_cabinet_b1.bddl",
+      "init_states_file": "on_cabinet_b1.pruned_init",
+      "base": "libero_spatial/pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate",
+      "regions": [],
+      "official_init": true,
+      "goal_object": null,
+      "removed_objects": [],
+      "added_objects": [],
+      "min_distance": null,
+      "visibility": {
+        "target": "akita_black_bowl_1",
+        "occluder": null,
+        "n_init": 50,
+        "n_rejected": 0,
+        "target_position_last": [
+          -0.019,
+          -0.281,
+          1.232
+        ],
+        "visible_points_first": {
+          "agentview": 300,
+          "robot0_eye_in_hand": 0
+        }
+      }
+    },
+    {
+      "name": "on_cabinet_b2",
+      "language": "pick up the black bowl on the stove and place it on the plate",
+      "bddl_file": "on_cabinet_b2.bddl",
+      "init_states_file": "on_cabinet_b2.pruned_init",
+      "base": "libero_spatial/pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate",
+      "regions": [],
+      "official_init": true,
+      "goal_object": "akita_black_bowl_2",
+      "removed_objects": [],
+      "added_objects": [],
+      "min_distance": null,
+      "visibility": {
+        "target": "akita_black_bowl_2",
+        "occluder": null,
+        "n_init": 50,
+        "n_rejected": 0,
+        "target_position_last": [
+          -0.248,
+          -0.15,
+          1.01
+        ],
+        "visible_points_first": {
+          "agentview": 400,
+          "robot0_eye_in_hand": 319
+        }
+      }
+    }
+  ]
+}

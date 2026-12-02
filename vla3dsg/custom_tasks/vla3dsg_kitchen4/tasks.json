@@ -99,6 +99,137 @@
           "robot0_eye_in_hand": 398
         }
       }
+    },
+    {
+      "name": "swap_hidden_rack",
+      "language": "put the black bowl on top of the cabinet",
+      "bddl_file": "swap_hidden_rack.bddl",
+      "init_states_file": "swap_hidden_rack.pruned_init",
+      "base": "libero_90/KITCHEN_SCENE4_put_the_black_bowl_on_top_of_the_cabinet",
+      "regions": [
+        "white_cabinet_init_region=-0.01,-0.31,0.01,-0.29",
+        "wine_rack_init_region=-0.11,0.29,-0.09,0.31",
+        "wine_bottle_init_region=-0.175,-0.075,-0.125,-0.025",
+        "akita_black_bowl_init_region=-0.31,0.34,-0.29,0.36"
+      ],
+      "yaw": [
+        "white_cabinet_init_region=3.141592653589793",
+        "wine_rack_init_region=0.0"
+      ],
+      "official_init": false,
+      "goal_object": null,
+      "removed_objects": [],
+      "added_objects": [],
+      "min_distance": null,
+      "visibility": {
+        "target": "akita_black_bowl_1",
+        "occluder": "wine_rack_1",
+        "n_init": 50,
+        "n_rejected": 3,
+        "target_position_last": [
+          -0.302,
+          0.355,
+          0.898
+        ],
+        "agentview_visible_ratio": {
+          "mean": 0.0,
+          "max": 0.0
+        },
+        "wrist_visible_ratio_first": null,
+        "n_rejected_visible_after_wait": 0,
+        "visible_points_after_wait_max": {
+          "agentview": 0,
+          "robot0_eye_in_hand": 0
+        },
+        "visible_points_first": {
+          "agentview": 0,
+          "robot0_eye_in_hand": 0
+        }
+      }
+    },
+    {
+      "name": "swap_hidden_cabinet",
+      "language": "put the black bowl on top of the cabinet",
+      "bddl_file": "swap_hidden_cabinet.bddl",
+      "init_states_file": "swap_hidden_cabinet.pruned_init",
+      "base": "libero_90/KITCHEN_SCENE4_put_the_black_bowl_on_top_of_the_cabinet",
+      "regions": [
+        "white_cabinet_init_region=-0.01,-0.31,0.01,-0.29",
+        "wine_rack_init_region=-0.11,0.29,-0.09,0.31",
+        "wine_bottle_init_region=-0.175,-0.075,-0.125,-0.025",
+        "akita_black_bowl_init_region=-0.21,-0.37,-0.19,-0.35"
+      ],
+      "yaw": [
+        "white_cabinet_init_region=3.141592653589793",
+        "wine_rack_init_region=0.0"
+      ],
+      "official_init": false,
+      "goal_object": null,
+      "removed_objects": [],
+      "added_objects": [],
+      "min_distance": null,
+      "visibility": {
+        "target": "akita_black_bowl_1",
+        "occluder": "white_cabinet_1",
+        "n_init": 50,
+        "n_rejected": 3,
+        "target_position_last": [
+          -0.202,
+          -0.355,
+          0.898
+        ],
+        "agentview_visible_ratio": {
+          "mean": 0.0,
+          "max": 0.0
+        },
+        "wrist_visible_ratio_first": null,
+        "n_rejected_visible_after_wait": 0,
+        "visible_points_after_wait_max": {
+          "agentview": 0,
+          "robot0_eye_in_hand": 0
+        },
+        "visible_points_first": {
+          "agentview": 0,
+          "robot0_eye_in_hand": 0
+        }
+      }
+    },
+    {
+      "name": "swap_wide",
+      "language": "put the black bowl on top of the cabinet",
+      "bddl_file": "swap_wide.bddl",
+      "init_states_file": "swap_wide.pruned_init",
+      "base": "libero_90/KITCHEN_SCENE4_put_the_black_bowl_on_top_of_the_cabinet",
+      "regions": [
+        "white_cabinet_init_region=-0.01,-0.31,0.01,-0.29",
+        "wine_rack_init_region=-0.11,0.29,-0.09,0.31",
+        "wine_bottle_init_region=-0.175,-0.075,-0.125,-0.025",
+        "akita_black_bowl_init_region=-0.25,-0.15,0.15,0.15"
+      ],
+      "yaw": [
+        "white_cabinet_init_region=3.141592653589793",
+        "wine_rack_init_region=0.0"
+      ],
+      "official_init": false,
+      "goal_object": null,
+      "removed_objects": [],
+      "added_objects": [],
+      "min_distance": 0.11,
+      "visibility": {
+        "target": "akita_black_bowl_1",
+        "occluder": null,
+        "n_init": 50,
+        "n_rejected": 97,
+        "target_position_last": [
+          -0.08,
+          0.073,
+          0.898
+        ],
+        "visible_points_first": {
+          "agentview": 400,
+          "robot0_eye_in_hand": 398
+        }
+      }
     }
   ]
 }

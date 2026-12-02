@@ -11,7 +11,7 @@ from libero.libero.envs import OffScreenRenderEnv
 from robosuite.utils.errors import RandomizationError
 
 from vla3dsg.config import settings
-from vla3dsg.demos.scripted import NOOP
+from vla3dsg.scripted_demo.scripted import NOOP
 from vla3dsg.scene_graph.builder import _display_names, _support_relations
 
 CAMERAS = ["agentview", "robot0_eye_in_hand"]
@@ -23,6 +23,14 @@ def set_region_range(bddl: str, region: str, rng: tuple[float, float, float, flo
     if not pattern.search(bddl):
         raise ValueError(f"BDDL に領域 {region!r} が見つからない")
     return pattern.sub(lambda m: m.group(1) + "(" + " ".join(f"{v}" for v in rng) + ")", bddl, count=1)
+
+
+def set_region_yaw(bddl: str, region: str, yaw: float) -> str:
+    """BDDL の :regions 内の指定した領域の :yaw_rotation を yaw（rad、固定）に書き換える（固定物の向きを左右反転するときなど）。"""
+    pattern = re.compile(rf"(\({re.escape(region)}\s*\(:target [^)]+\)\s*\(:ranges \(\s*\([^)]*\)\s*\)\s*\)\s*\(:yaw_rotation \(\s*)\([^)]*\)", re.S)
+    if not pattern.search(bddl):
+        raise ValueError(f"BDDL に領域 {region!r} の :yaw_rotation が見つからない")
+    return pattern.sub(lambda m: m.group(1) + f"({yaw} {yaw})", bddl, count=1)
 
 
 def remove_object(bddl: str, obj_id: str) -> str:
@@ -128,7 +136,7 @@ def visible_after_wait(env: OffScreenRenderEnv, state: np.ndarray, target: str) 
     """評価と同じく初期状態から何もしないで待った後の、カメラごとに対象物体の直接見える点の数。
 
     待つあいだにロボットの姿勢が落ち着いて手首カメラの視点が変わるため、配置の直後には映らなくても、待った後に映ることがある
-    （4-5 のキャビネットの裏）。
+    （s2-l1-kitchen4 の経緯 のキャビネットの裏）。
     """
     env.reset()
     env.set_init_state(state)
