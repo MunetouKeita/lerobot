@@ -65,15 +65,15 @@ CUSTOM_TASK_STABILITY_STEPS = 50  # 落ち着いた後、さらに何もしな�
 CUSTOM_TASK_MAX_SETTLE_MOVE = 0.02  # m。配置の直後から落ち着くまでに水平方向にこれ以上動いた配置は除く（押し出し・転倒）
 CUSTOM_TASK_MAX_DRIFT = 0.005  # m。落ち着いた後にこれ以上動く配置は除く
 # 隠れたシーン（--occluder を付けたタスク）では、評価の待ちの後にどちらかのカメラで対象がこれより多く見える配置を除く
-# （4-5 で、ワインラックの裏のボウルが手首カメラに映り、SG なしでも隠し場所が分かった。2026-11-20）
+# （s2-l1-kitchen4 の経緯 で、ワインラックの裏のボウルが手首カメラに映り、SG なしでも隠し場所が分かった。2026-11-20）
 CUSTOM_TASK_HIDDEN_MAX_VISIBLE_POINTS = 2
 CUSTOM_TASK_MAX_TRIALS_FACTOR = 4  # 有効な配置が n_init の何倍の試行で集まらなければ中止するか
 ENV_CREATE_RETRIES = 5  # 環境を作るときの配置のサンプリングが失敗したときに作り直す回数（配置範囲の広いタスクでまれに失敗する）
 CUSTOM_TASK_VIS_MAX_POINTS = 400  # 見え方を測るときに使う対象物体の表面の点の数（メッシュの頂点を間引く）
 
-# スクリプト制御による pick-and-place（demos/scripted.py）。正解の位置へ手先を動かす
+# スクリプト制御による pick-and-place（scripted_demo/scripted.py）。正解の位置へ手先を動かす
 # 2026-11-13 に公式デモの速さ・止まり方に近づけた（GAIN 25・SPEED 0.8・SLOW 0.3・ACCEL 0.1・STALL_STEPS 10・PASS_TOL 0.01・
-# 掴む／放す後の待ち 15・15・DEMO_EXTRA_VIA_PROB 0.5・DEMO_SPEED_RANGE (0.7, 1.0) から変更。それ以前のデモはこの古い値。比較は experiments.md 5-2）
+# 掴む／放す後の待ち 15・15・DEMO_EXTRA_VIA_PROB 0.5・DEMO_SPEED_RANGE (0.7, 1.0) から変更。それ以前のデモはこの古い値。比較は experiments.md s1-l1-spatial）
 SCRIPTED_GAIN = 40.0  # 手先の位置の誤差（m）に掛けて、移動量の指令（-1〜1）にする
 SCRIPTED_SPEED = 1.3  # 移動の指令の大きさ（3 軸まとめたベクトルの長さ）の上限
 SCRIPTED_SLOW_SPEED = 0.5  # 掴む・置く直前に下ろすときの速さの上限
@@ -133,25 +133,17 @@ DEMO_TASK_SPECS = {
         2: {"target": "akita_black_bowl_1", "dest": "plate_1", "via": [(-0.47, 0.02)], "grasp_angles": (75.0, 120.0)},
         3: {"target": "akita_black_bowl_1", "dest": "plate_1", "via": [(-0.47, 0.02)], "grasp_angles": (75.0, 120.0)},
     },
-    # 学習用: 見えるボウルを広い範囲に置く（wide、decoy_visible）、隠れ、おとりあり（隠れた方・見える方が正解）
-    # 見えるボウルは位置で掴める向きが違う（tmp の調査、2026-10-26）。ロボット寄り（x < 0）は 0〜150° が 8/8 か所で成功、
-    # 遠い左手前（x > 0）は 180°（ロボット側の縁）だけが 8/8 か所で成功し、150°・210° は 5/8
-    "vla3dsg_goal_train": {
-        **{
-            k: {"target": "akita_black_bowl_1", "dest": "plate_1", "via": [], "grasp_angles_by_x": ((0.0, (0.0, 150.0)), (None, (170.0, 190.0)))}
-            for k in (0, 3)
-        },
-        **{k: {"target": "akita_black_bowl_1", "dest": "plate_1", "via": [(-0.47, 0.02)], "grasp_angles": (75.0, 120.0)} for k in (1, 2)},
-    },
     # libero_90 の KITCHEN_SCENE4（put the black bowl on top of the cabinet）を元にしたスイート。置き場所はキャビネットの天面
-    # 掴む向きは段階 1（5-2）と同じく、手先を回さずに左の縁（75〜105°）を掴む（各角度 5 回ずつ試し、3 シーンとも 4〜5/5 成功。2026-11-19）
-    # 以前（4-4）はワインラックの裏 90〜240°・キャビネットの裏 90〜270°・見えるボウル -30〜30° で、手先を最大 90° 回していた
+    # 掴む向きは段階 1（s1-l1-spatial）と同じく、手先を回さずに左の縁（75〜105°）を掴む（各角度 5 回ずつ試し、3 シーンとも 4〜5/5 成功。2026-11-19）
+    # 以前（s2-l1-kitchen4 の経緯）はワインラックの裏 90〜240°・キャビネットの裏 90〜270°・見えるボウル -30〜30° で、手先を最大 90° 回していた
     # 見えるボウル（task 2）は、y > -0.06 では左の縁が 50 か所中 13 か所で掴み損ねるが、右の縁（255〜285°）なら掴める（2026-11-19）
+    # task 3〜5 は 0〜2 のキャビネットとワインラックを左右（y）で入れ替えた配置（s2-l1-kitchen4）。掴む縁の向きも左右反転する（θ → -θ）
     "vla3dsg_kitchen4": {
         k: {"target": "akita_black_bowl_1", "dest": "white_cabinet_1", "dest_site": "white_cabinet_1_top_side", "via": [],
-            "grasp_angles": (75.0, 105.0), "grasp_yaw_deg": 0.0,
-            **({"grasp_angles_by_y": ((-0.06, (75.0, 105.0)), (None, (255.0, 285.0)))} if k == 2 else {})}
-        for k in range(3)
+            "grasp_angles": (255.0, 285.0) if k in (3, 5) else (75.0, 105.0), "grasp_yaw_deg": 0.0,
+            **({"grasp_angles_by_y": ((-0.06, (75.0, 105.0)), (None, (255.0, 285.0)))} if k == 2 else {}),
+            **({"grasp_angles_by_y": ((0.06, (75.0, 105.0)), (None, (255.0, 285.0)))} if k == 5 else {})}
+        for k in range(6)
     },
     # 段階 1（5 節）: libero_spatial の 5 配置。偶数の task は公式と同じボウル 1、奇数の task はもう一方のボウル 2 を皿に置く
     # 掴む向きは公式デモに合わせ、手先をほとんど回さずに縁を掴む（公式デモの閉じた時点の手先の位置と向きから。
@@ -220,6 +212,9 @@ SCENE_LABELS = {
     "decoy_visible": "隠れたおとり（見える方が正解）",
     "hidden_rack": "ワインラックの裏に隠れ",
     "hidden_cabinet": "キャビネットの裏に隠れ",
+    "swap_hidden_rack": "左右入れ替え・ワインラックの裏に隠れ",
+    "swap_hidden_cabinet": "左右入れ替え・キャビネットの裏に隠れ",
+    "swap_wide": "左右入れ替え・見えるボウルを広い範囲に",
     # vla3dsg_spatial: libero_spatial の配置そのままで、<配置>_b1 は公式と同じ正解、<配置>_b2 はもう一方のボウルが正解
     "center_b1": "中央のボウル（もう一方は皿の隣）",
     "center_b2": "皿の隣のボウル（もう一方は中央）",
@@ -231,6 +226,17 @@ SCENE_LABELS = {
     "on_box_b2": "棚の上のボウル（もう一方は箱の上）",
     "on_ramekin_b1": "ラメキンの上のボウル（もう一方は箱の上）",
     "on_ramekin_b2": "クッキーの箱の上のボウル（もう一方はラメキンの上）",
+    # vla3dsg_spatial_heldout: 段階 1 の学習に使っていない libero_spatial の残りの 5 配置（汎化の評価用。対の作り方は同じ）
+    "between_b1": "皿とラメキンの間のボウル（もう一方はラメキンの隣）",
+    "between_b2": "ラメキンの隣のボウル（もう一方は皿とラメキンの間）",
+    "near_ramekin_b1": "ラメキンの隣のボウル（もう一方は箱の隣）",
+    "near_ramekin_b2": "クッキーの箱の隣のボウル（もう一方はラメキンの隣）",
+    "on_stove_b1": "コンロの上のボウル（もう一方は棚の上）",
+    "on_stove_b2": "棚の上のボウル（もう一方はコンロの上）",
+    "near_plate_b1": "皿の隣のボウル（もう一方はラメキンの隣）",
+    "near_plate_b2": "ラメキンの隣のボウル（もう一方は皿の隣）",
+    "on_cabinet_b1": "棚の上のボウル（もう一方はコンロの上）",
+    "on_cabinet_b2": "コンロの上のボウル（もう一方は棚の上）",
 }
 PROMPT_SG_LABEL = "scene information"  # 指示文と追加テキストの区切り: "<指示文>. <ラベル>: <テキスト>"
 # SG を加えると指示文が長くなるため、系列長の上限を広げる（既定は指示文 32 トークン分の見込み）

@@ -10,12 +10,12 @@
     {
      "caption": "正解: 箱の隣のボウル",
      "result": "成功",
-     "path": "results/zeroshot/spatial/near_box_b1/base/videos/vla3dsg_spatial_4/eval_episode_1.mp4"
+     "path": "results/s0-spatial/near_box_b1/base/videos/vla3dsg_spatial_4/eval_episode_1.mp4"
     },
     {
      "caption": "正解: コンロの上のボウル",
      "result": "成功",
-     "path": "results/zeroshot/spatial/near_box_b2/base/videos/vla3dsg_spatial_5/eval_episode_1.mp4"
+     "path": "results/s0-spatial/near_box_b2/base/videos/vla3dsg_spatial_5/eval_episode_1.mp4"
     }
    ]
   },
@@ -26,12 +26,12 @@
     {
      "caption": "正解: 中央のボウル",
      "result": "成功",
-     "path": "results/zeroshot/spatial/center_b1/base/videos/vla3dsg_spatial_0/eval_episode_1.mp4"
+     "path": "results/s0-spatial/center_b1/base/videos/vla3dsg_spatial_0/eval_episode_1.mp4"
     },
     {
      "caption": "正解: 皿の隣のボウル",
      "result": "失敗",
-     "path": "results/zeroshot/spatial/center_b2/base/videos/vla3dsg_spatial_1/eval_episode_1.mp4"
+     "path": "results/s0-spatial/center_b2/base/videos/vla3dsg_spatial_1/eval_episode_1.mp4"
     }
    ]
   }

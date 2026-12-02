@@ -10,7 +10,7 @@
     {
      "caption": "学習前",
      "result": "失敗",
-     "path": "results/zeroshot/layout_check/bowl_shuffle/base/videos/vla3dsg_goal_layout_1/eval_episode_0.mp4"
+     "path": "results/s0-goal-layout/bowl_shuffle/base/videos/vla3dsg_goal_layout_1/eval_episode_0.mp4"
     },
     {
      "caption": "追加学習後",
@@ -26,7 +26,7 @@
     {
      "caption": "学習前",
      "result": "失敗",
-     "path": "results/zeroshot/layout_check/bowl_far_apart/base/videos/vla3dsg_goal_layout_5/eval_episode_1.mp4"
+     "path": "results/s0-goal-layout/bowl_far_apart/base/videos/vla3dsg_goal_layout_5/eval_episode_1.mp4"
     },
     {
      "caption": "追加学習後",

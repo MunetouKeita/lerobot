@@ -7,7 +7,7 @@
 --scenes を付けると、<root>/<シーン>/<条件>/ の結果をシーンごとにまとめ、<root>/<--table>（既定 comparison.md）に
 シーン × 条件の成功率の表を作る。シーンにない条件は、そのシーンの表では除き、全体の表では「-」にする。
 
-    uv run python vla3dsg/scripts/summarize_results.py --root zeroshot --scenes standard shuffle hidden hidden_decoy \
+    uv run python vla3dsg/scripts/summarize_results.py --root s0-goal --scenes standard shuffle hidden hidden_decoy \
         --names base base_short base_wrong
 """
 

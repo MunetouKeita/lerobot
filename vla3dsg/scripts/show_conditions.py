@@ -3,7 +3,7 @@
 - scenes.png: 各タスクの初期状態（agentview と真上）。掴む対象を赤丸で示す
 - prompts.md: タスクごとに、全条件（settings.PROMPT_CONDITIONS）の指示文
 
-    uv run python vla3dsg/scripts/show_conditions.py --suite vla3dsg_goal --out zeroshot/conditions
+    uv run python vla3dsg/scripts/show_conditions.py --suite vla3dsg_goal --out s0-goal/conditions
 """
 
 import argparse
@@ -22,7 +22,7 @@ from libero.libero.envs import OffScreenRenderEnv  # noqa: E402
 from PIL import Image, ImageDraw, ImageFont  # noqa: E402
 from robosuite.utils.camera_utils import get_camera_transform_matrix, project_points_from_world_to_camera  # noqa: E402
 
-from vla3dsg.demos.scripted import body_pos, settle  # noqa: E402
+from vla3dsg.scripted_demo.scripted import body_pos, settle  # noqa: E402
 from vla3dsg.prompting.prompt_condition import compose_prompt  # noqa: E402
 from vla3dsg.scene_graph.builder import build_scene_graph  # noqa: E402
 

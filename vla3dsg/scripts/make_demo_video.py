@@ -6,7 +6,7 @@
 
 run_eval.py の結果（results/<name>/summary.json と results/<name>/videos/）を使う。
 
-    uv run python vla3dsg/scripts/make_demo_video.py --name baseline/demo_video
+    uv run python vla3dsg/scripts/make_demo_video.py --name prep-baseline
 """
 
 import argparse

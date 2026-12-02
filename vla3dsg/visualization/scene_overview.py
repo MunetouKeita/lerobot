@@ -8,7 +8,7 @@ import torch
 from PIL import Image, ImageDraw, ImageFont
 
 from vla3dsg.config import settings
-from vla3dsg.demos.scripted import settle
+from vla3dsg.scripted_demo.scripted import settle
 from vla3dsg.envs.custom_task_builder import make_env
 
 CAMERAS = {

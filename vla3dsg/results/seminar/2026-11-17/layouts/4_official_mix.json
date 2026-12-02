@@ -10,7 +10,7 @@
     {
      "caption": "元のモデル",
      "result": "成功",
-     "path": "results/zeroshot/spatial/drawer_b1/base/videos/vla3dsg_spatial_2/eval_episode_0.mp4",
+     "path": "results/s0-spatial/drawer_b1/base/videos/vla3dsg_spatial_2/eval_episode_0.mp4",
      "target": {
       "suite": "vla3dsg_spatial",
       "task_id": 2,
@@ -26,7 +26,7 @@
     {
      "caption": "自作デモだけ",
      "result": "失敗",
-     "path": "results/training/spatial_v2_sg_vs_nosg/nosg/step003000/drawer_b1/base/videos/vla3dsg_spatial_2/eval_episode_0.mp4",
+     "path": "results/s1-l1-spatial/nosg/step003000/drawer_b1/base/videos/vla3dsg_spatial_2/eval_episode_0.mp4",
      "target": {
       "suite": "vla3dsg_spatial",
       "task_id": 2,
@@ -42,7 +42,7 @@
     {
      "caption": "公式デモも混ぜる",
      "result": "成功",
-     "path": "results/training/spatial_v2_mix_sg_vs_nosg/nosg/step003000/drawer_b1/base/videos/vla3dsg_spatial_2/eval_episode_0.mp4",
+     "path": "results/training/spatial_mix_sg_vs_nosg/nosg/step003000/drawer_b1/base/videos/vla3dsg_spatial_2/eval_episode_0.mp4",
      "target": {
       "suite": "vla3dsg_spatial",
       "task_id": 2,

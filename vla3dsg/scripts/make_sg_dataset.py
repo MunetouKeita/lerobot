@@ -6,7 +6,7 @@
 
 学習では `--policy.normalize_language=false` とする（指示文はここで正規化済み。SG の括弧を壊さないため）。
 
-    uv run python vla3dsg/scripts/make_sg_dataset.py --src goal_train --name goal_train_sg
+    uv run python vla3dsg/scripts/make_sg_dataset.py --src kitchen4_hidden --name kitchen4_hidden_sg
 
 データセットは data/<name>/（git 管理外）、記録（conditions.json・prompts.jsonl）は results/demos/<name>/。
 """
@@ -26,7 +26,7 @@ settings.apply_runtime_env()
 
 import pandas as pd  # noqa: E402
 
-from vla3dsg.demos.scripted import settle  # noqa: E402
+from vla3dsg.scripted_demo.scripted import settle  # noqa: E402
 from vla3dsg.envs.custom_task_builder import sample_init_state  # noqa: E402
 from vla3dsg.prompting.prompt_condition import compose_prompt, count_tokens  # noqa: E402
 from vla3dsg.scene_graph.builder import build_scene_graph  # noqa: E402

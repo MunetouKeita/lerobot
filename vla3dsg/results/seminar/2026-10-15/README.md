@@ -74,7 +74,7 @@
 
 ### 追加学習のための教師データ（スクリプト制御によるデモ）
 
-- シミュレータの正解の位置を使って手先を動かすスクリプト制御（`vla3dsg/demos/scripted.py`）で、隠れたボウルを取り出して皿に置くデモを自動生成した（`scripts/generate_demos.py`）。`vla3dsg_occluded` の 4 タスク × 50 本 = 200 本
+- シミュレータの正解の位置を使って手先を動かすスクリプト制御（`vla3dsg/scripted_demo/scripted.py`）で、隠れたボウルを取り出して皿に置くデモを自動生成した（`scripts/generate_demos.py`）。`vla3dsg_occluded` の 4 タスク × 50 本 = 200 本
 - 公式の人によるデモと同じ形式（画像・状態・動作）で保存し、学習が回ることを確認した
 - 機械的な動きにならないよう、速さ・加速の制限、手先の向きの補正、小さな揺らぎ、経由点のばらつきを入れた。公式デモとの比較は `results/demos/occluded_v1/README.md`
 

@@ -36,6 +36,6 @@ export MUJOCO_GL=egl PYOPENGL_PLATFORM=egl OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
 
 | 処理 | 目安 |
 |---|---|
-| 推論 | 189ms／回、GPU メモリ約 26GB（`results/baseline/inference/`） |
+| 推論 | 189ms／回、GPU メモリ約 26GB（`results/prep-inference/`） |
 | 評価 | 20 エピソード × 3 タスク（最大 400 ステップ）で約 20 分 |
 | 学習 | MolmoAct2（VLM は LoRA、バッチ 8 × 勾配累積 4）で 1.6 秒／ステップ、12,000 ステップで約 5.3 時間、GPU メモリ 25.5〜29.7GB。学習中はほかの評価ができない |

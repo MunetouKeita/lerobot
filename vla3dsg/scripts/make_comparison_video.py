@@ -18,7 +18,7 @@ SG なし、自作デモだけ、指示に従わない例）は "#6B7280"（灰�
 
     {"out": "results/seminar/2026-10-15/videos/exp1.mp4", "title": "...", "crop": "agentview",
      "groups": [{"label": "SG なし", "color": "#6B7280",
-                 "videos": [{"caption": "＋SG", "result": "成功", "path": "results/zeroshot/shuffle/base_short/videos/.../eval_episode_4.mp4",
+                 "videos": [{"caption": "＋SG", "result": "成功", "path": "results/s0-goal/shuffle/base_short/videos/.../eval_episode_4.mp4",
                              "target": {"suite": "vla3dsg_goal", "task_id": 1, "episode": 4}}]}]}
 
 crop が "agentview" のとき、run_eval.py の動画（左が agentview、右が手首カメラ）の左半分だけを使い、上端に焼き込まれた

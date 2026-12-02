@@ -27,7 +27,7 @@ import numpy as np  # noqa: E402
 from huggingface_hub import snapshot_download  # noqa: E402
 
 from lerobot.datasets.lerobot_dataset import LeRobotDataset  # noqa: E402
-from vla3dsg.demos.scripted import settle  # noqa: E402
+from vla3dsg.scripted_demo.scripted import settle  # noqa: E402
 from vla3dsg.envs.custom_task_builder import sample_init_state  # noqa: E402
 from vla3dsg.prompting.prompt_condition import compose_prompt  # noqa: E402
 from vla3dsg.scripts.generate_demos import IMAGE_KEYS, features, make_env, write_json  # noqa: E402

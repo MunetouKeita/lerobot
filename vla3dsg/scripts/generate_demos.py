@@ -1,4 +1,4 @@
-"""自作タスクのデモを、スクリプト制御（vla3dsg/demos/scripted.py）で自動生成し、LeRobot 形式のデータセットに保存する。
+"""自作タスクのデモを、スクリプト制御（vla3dsg/scripted_demo/scripted.py）で自動生成し、LeRobot 形式のデータセットに保存する。
 
 1. 評価の初期状態とは別のシード（settings.DEMO_SEED_START から。既存のデモに足すときは --seed-start で重ならない値）で
    配置をサンプリングし、問題のない配置だけ使う
@@ -17,7 +17,7 @@ SG を加えた指示文のデータセットは後から作る。
 --check を付けると、データセットは作らず、評価の初期状態（.pruned_init）でスクリプト制御が成功するか（タスクが
 物理的にできるか）を確かめる。--randomize を付けると、デモの生成と同じく掴む向き・経路・揺らぎをランダムにして確かめる。結果は results/<name>/（summary.json、videos/ に各タスクの先頭 --n-video 本の動画）。
 
-    uv run python vla3dsg/scripts/generate_demos.py --check --name demos/check_goal --suite vla3dsg_goal --task-ids 0 1 2 3
+    uv run python vla3dsg/scripts/generate_demos.py --check --name prep-scripted-demo/basic --suite vla3dsg_goal --task-ids 0 1 2 3
 
 --report を付けると、生成済みのデータセット data/<name>/ を LIBERO の公式デモ（lerobot/libero の同じ元タスク）と比べる。
 動作の統計（report.json）、1 エピソードずつの動作の指令のグラフ（actions_vs_official.png）、縦に並べた比較動画
@@ -48,7 +48,7 @@ from lerobot.datasets.lerobot_dataset import LeRobotDataset  # noqa: E402
 from lerobot.processor.env_processor import LiberoProcessorStep  # noqa: E402
 
 from vla3dsg.envs.custom_task_builder import make_env as create_env, sample_init_state, too_close  # noqa: E402
-from vla3dsg.demos.scripted import body_pos, pick_and_place, rim_grasp, settle  # noqa: E402
+from vla3dsg.scripted_demo.scripted import body_pos, pick_and_place, rim_grasp, settle  # noqa: E402
 from vla3dsg.scene_graph.builder import build_scene_graph  # noqa: E402
 from vla3dsg.scripts.run_eval import git_info  # noqa: E402
 

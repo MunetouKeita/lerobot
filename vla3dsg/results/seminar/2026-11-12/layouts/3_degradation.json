@@ -10,7 +10,7 @@
     {
      "caption": "追加学習なし・公式の指示文",
      "result": "成功",
-     "path": "results/zeroshot/spatial/drawer_b1/base/videos/vla3dsg_spatial_2/eval_episode_0.mp4"
+     "path": "results/s0-spatial/drawer_b1/base/videos/vla3dsg_spatial_2/eval_episode_0.mp4"
     },
     {
      "caption": "追加学習後・関係なし＋SG",

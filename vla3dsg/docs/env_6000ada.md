@@ -32,7 +32,7 @@ export MUJOCO_GL=egl PYOPENGL_PLATFORM=egl OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
 
 - 描画: システムの EGL の設定（`/usr/share/glvnd/egl_vendor.d/`）に NVIDIA の分がなく、そのままでは LIBERO の画面なし描画が失敗する。ホームに `~/.config/egl/10_nvidia.json` を作ってあり、上の `__EGL_VENDOR_LIBRARY_FILENAMES` で使う（sudo 不要）。LIBERO の設定 `~/.libero/config.yaml` は既定値で作成済み
 - コードの同期: 手元で push したコミットに `git fetch` と `git reset --hard origin/vla3dsg` で合わせ、コミットしていない変更は `rsync` で送る。サーバで作業途中の変更がある場合は、先に `~/backup/` へ退避する（2026-10-21 の変更は `~/backup/` と `git stash` にある）
-- 長い処理は `setsid nohup <スクリプト> > run.log 2>&1 < /dev/null &` で起動し、各工程を `status.log` に書く（ssh が切れても続く。例: `results/zeroshot/spatial/run.sh`）
+- 長い処理は `setsid nohup <スクリプト> > run.log 2>&1 < /dev/null &` で起動し、各工程を `status.log` に書く（ssh が切れても続く。例: `results/s0-spatial/run.sh`）
 - 結果（`vla3dsg/results/<名前>/`）は、終わったら `rsync` で手元へ持ってくる
 
 ## 性能の目安
