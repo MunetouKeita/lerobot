@@ -1,0 +1,154 @@
+{
+  "suite": "vla3dsg_kitchen4",
+  "per_task": [
+    {
+      "task_id": 4,
+      "instruction": "put the black bowl on top of the cabinet",
+      "n_success": 20,
+      "n_episodes": 20,
+      "steps_max": 154,
+      "episodes": [
+        {
+          "init_state": 0,
+          "success": true,
+          "lifted_m": 0.086,
+          "steps": 142,
+          "grasp_angle": 90.0
+        },
+        {
+          "init_state": 1,
+          "success": true,
+          "lifted_m": 0.076,
+          "steps": 150,
+          "grasp_angle": 90.0
+        },
+        {
+          "init_state": 2,
+          "success": true,
+          "lifted_m": 0.079,
+          "steps": 146,
+          "grasp_angle": 90.0
+        },
+        {
+          "init_state": 3,
+          "success": true,
+          "lifted_m": 0.078,
+          "steps": 142,
+          "grasp_angle": 90.0
+        },
+        {
+          "init_state": 4,
+          "success": true,
+          "lifted_m": 0.078,
+          "steps": 139,
+          "grasp_angle": 90.0
+        },
+        {
+          "init_state": 5,
+          "success": true,
+          "lifted_m": 0.076,
+          "steps": 146,
+          "grasp_angle": 90.0
+        },
+        {
+          "init_state": 6,
+          "success": true,
+          "lifted_m": 0.087,
+          "steps": 139,
+          "grasp_angle": 90.0
+        },
+        {
+          "init_state": 7,
+          "success": true,
+          "lifted_m": 0.08,
+          "steps": 143,
+          "grasp_angle": 90.0
+        },
+        {
+          "init_state": 8,
+          "success": true,
+          "lifted_m": 0.084,
+          "steps": 142,
+          "grasp_angle": 90.0
+        },
+        {
+          "init_state": 9,
+          "success": true,
+          "lifted_m": 0.082,
+          "steps": 140,
+          "grasp_angle": 90.0
+        },
+        {
+          "init_state": 10,
+          "success": true,
+          "lifted_m": 0.076,
+          "steps": 138,
+          "grasp_angle": 90.0
+        },
+        {
+          "init_state": 11,
+          "success": true,
+          "lifted_m": 0.073,
+          "steps": 140,
+          "grasp_angle": 90.0
+        },
+        {
+          "init_state": 12,
+          "success": true,
+          "lifted_m": 0.093,
+          "steps": 139,
+          "grasp_angle": 90.0
+        },
+        {
+          "init_state": 13,
+          "success": true,
+          "lifted_m": 0.075,
+          "steps": 137,
+          "grasp_angle": 90.0
+        },
+        {
+          "init_state": 14,
+          "success": true,
+          "lifted_m": 0.061,
+          "steps": 137,
+          "grasp_angle": 90.0
+        },
+        {
+          "init_state": 15,
+          "success": true,
+          "lifted_m": 0.076,
+          "steps": 154,
+          "grasp_angle": 90.0
+        },
+        {
+          "init_state": 16,
+          "success": true,
+          "lifted_m": 0.086,
+          "steps": 145,
+          "grasp_angle": 90.0
+        },
+        {
+          "init_state": 17,
+          "success": true,
+          "lifted_m": 0.087,
+          "steps": 140,
+          "grasp_angle": 90.0
+        },
+        {
+          "init_state": 18,
+          "success": true,
+          "lifted_m": 0.086,
+          "steps": 140,
+          "grasp_angle": 90.0
+        },
+        {
+          "init_state": 19,
+          "success": true,
+          "lifted_m": 0.067,
+          "steps": 136,
+          "grasp_angle": 90.0
+        }
+      ]
+    }
+  ]
+}

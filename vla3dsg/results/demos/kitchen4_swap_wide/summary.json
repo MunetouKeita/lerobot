@@ -1,0 +1,20 @@
+{
+  "dataset": "vla3dsg/data/kitchen4_swap_wide",
+  "n_episodes": 100,
+  "n_frames": 14848,
+  "elapsed_s": 932,
+  "per_task": [
+    {
+      "task_id": 5,
+      "task": "put the black bowl on top of the cabinet",
+      "n_episodes": 100,
+      "n_trials": 270,
+      "rejected_placement": 158,
+      "failed": 12,
+      "too_long": 0,
+      "steps_min": 119,
+      "steps_max": 186,
+      "n_frames": 14848
+    }
+  ]
+}

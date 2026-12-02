@@ -1,0 +1,32 @@
+{
+  "dataset": "vla3dsg/data/kitchen4_swap_hidden",
+  "n_episodes": 100,
+  "n_frames": 16236,
+  "elapsed_s": 636,
+  "per_task": [
+    {
+      "task_id": 3,
+      "task": "put the black bowl on top of the cabinet",
+      "n_episodes": 50,
+      "n_trials": 55,
+      "rejected_placement": 5,
+      "failed": 0,
+      "too_long": 0,
+      "steps_min": 165,
+      "steps_max": 206,
+      "n_frames": 9020
+    },
+    {
+      "task_id": 4,
+      "task": "put the black bowl on top of the cabinet",
+      "n_episodes": 50,
+      "n_trials": 60,
+      "rejected_placement": 5,
+      "failed": 5,
+      "too_long": 0,
+      "steps_min": 127,
+      "steps_max": 168,
+      "n_frames": 7216
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "src": "kitchen4_swap_wide",
+  "condition": "base_short",
+  "n_episodes": 100,
+  "n_tasks": 2,
+  "sg_matches_generation": "89/100",
+  "max_tokens": 24,
+  "git": {
+    "commit": "a967f274f5779aaf85cd70792555d3aa9be9c2ec",
+    "upstream_base": "200ee53596d464bd28f6595cdb31be69a2b5e379",
+    "dirty": true
+  }
+}
