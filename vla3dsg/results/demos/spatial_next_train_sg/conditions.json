@@ -1,0 +1,13 @@
+{
+  "src": "spatial_next_train",
+  "condition": "norel_next",
+  "n_episodes": 300,
+  "n_tasks": 2,
+  "sg_matches_generation": "288/300",
+  "max_tokens": 26,
+  "git": {
+    "commit": "89a7f9b59f903b25cd69774a90ed2be69575fdd4",
+    "upstream_base": "200ee53596d464bd28f6595cdb31be69a2b5e379",
+    "dirty": true
+  }
+}

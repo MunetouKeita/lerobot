@@ -1,0 +1,885 @@
+{
+  "suite": "vla3dsg_spatial_next",
+  "per_task": [
+    {
+      "task_id": 0,
+      "instruction": "pick up the black bowl next to the cookie box and place it on the plate",
+      "n_success": 5,
+      "n_episodes": 5,
+      "steps_max": 117,
+      "episodes": [
+        {
+          "init_state": 0,
+          "success": true,
+          "lifted_m": 0.091,
+          "steps": 94,
+          "grasp_angle": 90.0
+        },
+        {
+          "init_state": 1,
+          "success": true,
+          "lifted_m": 0.087,
+          "steps": 116,
+          "grasp_angle": 90.0
+        },
+        {
+          "init_state": 2,
+          "success": true,
+          "lifted_m": 0.091,
+          "steps": 117,
+          "grasp_angle": 90.0
+        },
+        {
+          "init_state": 3,
+          "success": true,
+          "lifted_m": 0.09,
+          "steps": 104,
+          "grasp_angle": 90.0
+        },
+        {
+          "init_state": 4,
+          "success": true,
+          "lifted_m": 0.108,
+          "steps": 109,
+          "grasp_angle": 90.0
+        }
+      ]
+    },
+    {
+      "task_id": 1,
+      "instruction": "pick up the black bowl next to the ramekin and place it on the plate",
+      "n_success": 5,
+      "n_episodes": 5,
+      "steps_max": 116,
+      "episodes": [
+        {
+          "init_state": 0,
+          "success": true,
+          "lifted_m": 0.099,
+          "steps": 116,
+          "grasp_angle": 90.0
+        },
+        {
+          "init_state": 1,
+          "success": true,
+          "lifted_m": 0.092,
+          "steps": 108,
+          "grasp_angle": 90.0
+        },
+        {
+          "init_state": 2,
+          "success": true,
+          "lifted_m": 0.097,
+          "steps": 107,
+          "grasp_angle": 90.0
+        },
+        {
+          "init_state": 3,
+          "success": true,
+          "lifted_m": 0.085,
+          "steps": 106,
+          "grasp_angle": 90.0
+        },
+        {
+          "init_state": 4,
+          "success": true,
+          "lifted_m": 0.089,
+          "steps": 106,
+          "grasp_angle": 90.0
+        }
+      ]
+    },
+    {
+      "task_id": 2,
+      "instruction": "pick up the black bowl next to the ramekin and place it on the plate",
+      "n_success": 5,
+      "n_episodes": 5,
+      "steps_max": 126,
+      "episodes": [
+        {
+          "init_state": 0,
+          "success": true,
+          "lifted_m": 0.091,
+          "steps": 94,
+          "grasp_angle": 90.0
+        },
+        {
+          "init_state": 1,
+          "success": true,
+          "lifted_m": 0.098,
+          "steps": 126,
+          "grasp_angle": 90.0
+        },
+        {
+          "init_state": 2,
+          "success": true,
+          "lifted_m": 0.086,
+          "steps": 114,
+          "grasp_angle": 90.0
+        },
+        {
+          "init_state": 3,
+          "success": true,
+          "lifted_m": 0.1,
+          "steps": 106,
+          "grasp_angle": 90.0
+        },
+        {
+          "init_state": 4,
+          "success": true,
+          "lifted_m": 0.089,
+          "steps": 106,
+          "grasp_angle": 90.0
+        }
+      ]
+    },
+    {
+      "task_id": 3,
+      "instruction": "pick up the black bowl next to the cookie box and place it on the plate",
+      "n_success": 5,
+      "n_episodes": 5,
+      "steps_max": 116,
+      "episodes": [
+        {
+          "init_state": 0,
+          "success": true,
+          "lifted_m": 0.099,
+          "steps": 116,
+          "grasp_angle": 90.0
+        },
+        {
+          "init_state": 1,
+          "success": true,
+          "lifted_m": 0.092,
+          "steps": 111,
+          "grasp_angle": 90.0
+        },
+        {
+          "init_state": 2,
+          "success": true,
+          "lifted_m": 0.097,
+          "steps": 107,
+          "grasp_angle": 90.0
+        },
+        {
+          "init_state": 3,
+          "success": true,
+          "lifted_m": 0.091,
+          "steps": 109,
+          "grasp_angle": 90.0
+        },
+        {
+          "init_state": 4,
+          "success": true,
+          "lifted_m": 0.097,
+          "steps": 108,
+          "grasp_angle": 90.0
+        }
+      ]
+    },
+    {
+      "task_id": 4,
+      "instruction": "pick up the black bowl next to the cookie box and place it on the plate",
+      "n_success": 4,
+      "n_episodes": 5,
+      "steps_max": 152,
+      "episodes": [
+        {
+          "init_state": 0,
+          "success": true,
+          "lifted_m": 0.091,
+          "steps": 94,
+          "grasp_angle": 90.0
+        },
+        {
+          "init_state": 1,
+          "success": true,
+          "lifted_m": 0.087,
+          "steps": 116,
+          "grasp_angle": 90.0
+        },
+        {
+          "init_state": 2,
+          "success": true,
+          "lifted_m": 0.091,
+          "steps": 117,
+          "grasp_angle": 90.0
+        },
+        {
+          "init_state": 3,
+          "success": false,
+          "lifted_m": 0.109,
+          "steps": 152,
+          "grasp_angle": 90.0
+        },
+        {
+          "init_state": 4,
+          "success": true,
+          "lifted_m": 0.09,
+          "steps": 104,
+          "grasp_angle": 90.0
+        }
+      ]
+    },
+    {
+      "task_id": 5,
+      "instruction": "pick up the black bowl next to the ramekin and place it on the plate",
+      "n_success": 5,
+      "n_episodes": 5,
+      "steps_max": 150,
+      "episodes": [
+        {
+          "init_state": 0,
+          "success": true,
+          "lifted_m": 0.095,
+          "steps": 136,
+          "grasp_angle": 90.0
+        },
+        {
+          "init_state": 1,
+          "success": true,
+          "lifted_m": 0.097,
+          "steps": 150,
+          "grasp_angle": 90.0
+        },
+        {
+          "init_state": 2,
+          "success": true,
+          "lifted_m": 0.097,
+          "steps": 148,
+          "grasp_angle": 90.0
+        },
+        {
+          "init_state": 3,
+          "success": true,
+          "lifted_m": 0.094,
+          "steps": 127,
+          "grasp_angle": 90.0
+        },
+        {
+          "init_state": 4,
+          "success": true,
+          "lifted_m": 0.094,
+          "steps": 127,
+          "grasp_angle": 90.0
+        }
+      ]
+    },
+    {
+      "task_id": 6,
+      "instruction": "pick up the black bowl next to the ramekin and place it on the plate",
+      "n_success": 4,
+      "n_episodes": 5,
+      "steps_max": 154,
+      "episodes": [
+        {
+          "init_state": 0,
+          "success": true,
+          "lifted_m": 0.091,
+          "steps": 94,
+          "grasp_angle": 90.0
+        },
+        {
+          "init_state": 1,
+          "success": true,
+          "lifted_m": 0.098,
+          "steps": 126,
+          "grasp_angle": 90.0
+        },
+        {
+          "init_state": 2,
+          "success": true,
+          "lifted_m": 0.086,
+          "steps": 114,
+          "grasp_angle": 90.0
+        },
+        {
+          "init_state": 3,
+          "success": false,
+          "lifted_m": 0.109,
+          "steps": 154,
+          "grasp_angle": 90.0
+        },
+        {
+          "init_state": 4,
+          "success": true,
+          "lifted_m": 0.108,
+          "steps": 106,
+          "grasp_angle": 90.0
+        }
+      ]
+    },
+    {
+      "task_id": 7,
+      "instruction": "pick up the black bowl next to the cookie box and place it on the plate",
+      "n_success": 5,
+      "n_episodes": 5,
+      "steps_max": 166,
+      "episodes": [
+        {
+          "init_state": 0,
+          "success": true,
+          "lifted_m": 0.095,
+          "steps": 136,
+          "grasp_angle": 90.0
+        },
+        {
+          "init_state": 1,
+          "success": true,
+          "lifted_m": 0.096,
+          "steps": 151,
+          "grasp_angle": 90.0
+        },
+        {
+          "init_state": 2,
+          "success": true,
+          "lifted_m": 0.097,
+          "steps": 148,
+          "grasp_angle": 90.0
+        },
+        {
+          "init_state": 3,
+          "success": true,
+          "lifted_m": 0.095,
+          "steps": 138,
+          "grasp_angle": 90.0
+        },
+        {
+          "init_state": 4,
+          "success": true,
+          "lifted_m": 0.097,
+          "steps": 166,
+          "grasp_angle": 90.0
+        }
+      ]
+    },
+    {
+      "task_id": 8,
+      "instruction": "pick up the black bowl next to the cookie box and place it on the plate",
+      "n_success": 5,
+      "n_episodes": 5,
+      "steps_max": 128,
+      "episodes": [
+        {
+          "init_state": 0,
+          "success": true,
+          "lifted_m": 0.091,
+          "steps": 94,
+          "grasp_angle": 90.0
+        },
+        {
+          "init_state": 1,
+          "success": true,
+          "lifted_m": 0.087,
+          "steps": 116,
+          "grasp_angle": 90.0
+        },
+        {
+          "init_state": 2,
+          "success": true,
+          "lifted_m": 0.09,
+          "steps": 117,
+          "grasp_angle": 90.0
+        },
+        {
+          "init_state": 3,
+          "success": true,
+          "lifted_m": 0.098,
+          "steps": 128,
+          "grasp_angle": 90.0
+        },
+        {
+          "init_state": 4,
+          "success": true,
+          "lifted_m": 0.092,
+          "steps": 103,
+          "grasp_angle": 90.0
+        }
+      ]
+    },
+    {
+      "task_id": 9,
+      "instruction": "pick up the black bowl next to the ramekin and place it on the plate",
+      "n_success": 4,
+      "n_episodes": 5,
+      "steps_max": 150,
+      "episodes": [
+        {
+          "init_state": 0,
+          "success": false,
+          "lifted_m": 0.1,
+          "steps": 150,
+          "grasp_angle": 90.0
+        },
+        {
+          "init_state": 1,
+          "success": true,
+          "lifted_m": 0.083,
+          "steps": 111,
+          "grasp_angle": 90.0
+        },
+        {
+          "init_state": 2,
+          "success": true,
+          "lifted_m": 0.084,
+          "steps": 109,
+          "grasp_angle": 90.0
+        },
+        {
+          "init_state": 3,
+          "success": true,
+          "lifted_m": 0.058,
+          "steps": 91,
+          "grasp_angle": 90.0
+        },
+        {
+          "init_state": 4,
+          "success": true,
+          "lifted_m": 0.064,
+          "steps": 94,
+          "grasp_angle": 90.0
+        }
+      ]
+    },
+    {
+      "task_id": 10,
+      "instruction": "pick up the black bowl next to the ramekin and place it on the plate",
+      "n_success": 5,
+      "n_episodes": 5,
+      "steps_max": 126,
+      "episodes": [
+        {
+          "init_state": 0,
+          "success": true,
+          "lifted_m": 0.091,
+          "steps": 94,
+          "grasp_angle": 90.0
+        },
+        {
+          "init_state": 1,
+          "success": true,
+          "lifted_m": 0.098,
+          "steps": 126,
+          "grasp_angle": 90.0
+        },
+        {
+          "init_state": 2,
+          "success": true,
+          "lifted_m": 0.097,
+          "steps": 114,
+          "grasp_angle": 90.0
+        },
+        {
+          "init_state": 3,
+          "success": true,
+          "lifted_m": 0.092,
+          "steps": 103,
+          "grasp_angle": 90.0
+        },
+        {
+          "init_state": 4,
+          "success": true,
+          "lifted_m": 0.1,
+          "steps": 101,
+          "grasp_angle": 90.0
+        }
+      ]
+    },
+    {
+      "task_id": 11,
+      "instruction": "pick up the black bowl next to the cookie box and place it on the plate",
+      "n_success": 4,
+      "n_episodes": 5,
+      "steps_max": 150,
+      "episodes": [
+        {
+          "init_state": 0,
+          "success": false,
+          "lifted_m": 0.1,
+          "steps": 150,
+          "grasp_angle": 90.0
+        },
+        {
+          "init_state": 1,
+          "success": true,
+          "lifted_m": 0.099,
+          "steps": 92,
+          "grasp_angle": 90.0
+        },
+        {
+          "init_state": 2,
+          "success": true,
+          "lifted_m": 0.084,
+          "steps": 109,
+          "grasp_angle": 90.0
+        },
+        {
+          "init_state": 3,
+          "success": true,
+          "lifted_m": 0.064,
+          "steps": 94,
+          "grasp_angle": 90.0
+        },
+        {
+          "init_state": 4,
+          "success": true,
+          "lifted_m": 0.087,
+          "steps": 111,
+          "grasp_angle": 90.0
+        }
+      ]
+    },
+    {
+      "task_id": 12,
+      "instruction": "pick up the black bowl next to the cookie box and place it on the plate",
+      "n_success": 4,
+      "n_episodes": 5,
+      "steps_max": 152,
+      "episodes": [
+        {
+          "init_state": 0,
+          "success": true,
+          "lifted_m": 0.087,
+          "steps": 116,
+          "grasp_angle": 90.0
+        },
+        {
+          "init_state": 1,
+          "success": true,
+          "lifted_m": 0.091,
+          "steps": 117,
+          "grasp_angle": 90.0
+        },
+        {
+          "init_state": 2,
+          "success": true,
+          "lifted_m": 0.098,
+          "steps": 117,
+          "grasp_angle": 90.0
+        },
+        {
+          "init_state": 3,
+          "success": false,
+          "lifted_m": 0.109,
+          "steps": 152,
+          "grasp_angle": 90.0
+        },
+        {
+          "init_state": 4,
+          "success": true,
+          "lifted_m": 0.09,
+          "steps": 104,
+          "grasp_angle": 90.0
+        }
+      ]
+    },
+    {
+      "task_id": 13,
+      "instruction": "pick up the black bowl next to the ramekin and place it on the plate",
+      "n_success": 5,
+      "n_episodes": 5,
+      "steps_max": 144,
+      "episodes": [
+        {
+          "init_state": 0,
+          "success": true,
+          "lifted_m": 0.099,
+          "steps": 129,
+          "grasp_angle": 95.0
+        },
+        {
+          "init_state": 1,
+          "success": true,
+          "lifted_m": 0.093,
+          "steps": 128,
+          "grasp_angle": 95.0
+        },
+        {
+          "init_state": 2,
+          "success": true,
+          "lifted_m": 0.071,
+          "steps": 111,
+          "grasp_angle": 95.0
+        },
+        {
+          "init_state": 3,
+          "success": true,
+          "lifted_m": 0.096,
+          "steps": 113,
+          "grasp_angle": 95.0
+        },
+        {
+          "init_state": 4,
+          "success": true,
+          "lifted_m": 0.097,
+          "steps": 144,
+          "grasp_angle": 95.0
+        }
+      ]
+    },
+    {
+      "task_id": 14,
+      "instruction": "pick up the black bowl next to the ramekin and place it on the plate",
+      "n_success": 4,
+      "n_episodes": 5,
+      "steps_max": 154,
+      "episodes": [
+        {
+          "init_state": 0,
+          "success": true,
+          "lifted_m": 0.091,
+          "steps": 94,
+          "grasp_angle": 90.0
+        },
+        {
+          "init_state": 1,
+          "success": true,
+          "lifted_m": 0.098,
+          "steps": 126,
+          "grasp_angle": 90.0
+        },
+        {
+          "init_state": 2,
+          "success": true,
+          "lifted_m": 0.086,
+          "steps": 114,
+          "grasp_angle": 90.0
+        },
+        {
+          "init_state": 3,
+          "success": false,
+          "lifted_m": 0.109,
+          "steps": 154,
+          "grasp_angle": 90.0
+        },
+        {
+          "init_state": 4,
+          "success": true,
+          "lifted_m": 0.088,
+          "steps": 129,
+          "grasp_angle": 90.0
+        }
+      ]
+    },
+    {
+      "task_id": 15,
+      "instruction": "pick up the black bowl next to the cookie box and place it on the plate",
+      "n_success": 5,
+      "n_episodes": 5,
+      "steps_max": 129,
+      "episodes": [
+        {
+          "init_state": 0,
+          "success": true,
+          "lifted_m": 0.09,
+          "steps": 113,
+          "grasp_angle": 95.0
+        },
+        {
+          "init_state": 1,
+          "success": true,
+          "lifted_m": 0.091,
+          "steps": 111,
+          "grasp_angle": 95.0
+        },
+        {
+          "init_state": 2,
+          "success": true,
+          "lifted_m": 0.091,
+          "steps": 126,
+          "grasp_angle": 95.0
+        },
+        {
+          "init_state": 3,
+          "success": true,
+          "lifted_m": 0.091,
+          "steps": 129,
+          "grasp_angle": 95.0
+        },
+        {
+          "init_state": 4,
+          "success": true,
+          "lifted_m": 0.092,
+          "steps": 121,
+          "grasp_angle": 95.0
+        }
+      ]
+    },
+    {
+      "task_id": 16,
+      "instruction": "pick up the black bowl next to the cookie box and place it on the plate",
+      "n_success": 5,
+      "n_episodes": 5,
+      "steps_max": 146,
+      "episodes": [
+        {
+          "init_state": 0,
+          "success": true,
+          "lifted_m": 0.094,
+          "steps": 137,
+          "grasp_angle": 90.0
+        },
+        {
+          "init_state": 1,
+          "success": true,
+          "lifted_m": 0.094,
+          "steps": 127,
+          "grasp_angle": 90.0
+        },
+        {
+          "init_state": 2,
+          "success": true,
+          "lifted_m": 0.094,
+          "steps": 128,
+          "grasp_angle": 90.0
+        },
+        {
+          "init_state": 3,
+          "success": true,
+          "lifted_m": 0.092,
+          "steps": 126,
+          "grasp_angle": 90.0
+        },
+        {
+          "init_state": 4,
+          "success": true,
+          "lifted_m": 0.096,
+          "steps": 146,
+          "grasp_angle": 90.0
+        }
+      ]
+    },
+    {
+      "task_id": 17,
+      "instruction": "pick up the black bowl next to the ramekin and place it on the plate",
+      "n_success": 4,
+      "n_episodes": 5,
+      "steps_max": 150,
+      "episodes": [
+        {
+          "init_state": 0,
+          "success": false,
+          "lifted_m": 0.1,
+          "steps": 150,
+          "grasp_angle": 90.0
+        },
+        {
+          "init_state": 1,
+          "success": true,
+          "lifted_m": 0.099,
+          "steps": 92,
+          "grasp_angle": 90.0
+        },
+        {
+          "init_state": 2,
+          "success": true,
+          "lifted_m": 0.083,
+          "steps": 109,
+          "grasp_angle": 90.0
+        },
+        {
+          "init_state": 3,
+          "success": true,
+          "lifted_m": 0.085,
+          "steps": 110,
+          "grasp_angle": 90.0
+        },
+        {
+          "init_state": 4,
+          "success": true,
+          "lifted_m": 0.086,
+          "steps": 111,
+          "grasp_angle": 90.0
+        }
+      ]
+    },
+    {
+      "task_id": 18,
+      "instruction": "pick up the black bowl next to the ramekin and place it on the plate",
+      "n_success": 5,
+      "n_episodes": 5,
+      "steps_max": 153,
+      "episodes": [
+        {
+          "init_state": 0,
+          "success": true,
+          "lifted_m": 0.094,
+          "steps": 137,
+          "grasp_angle": 90.0
+        },
+        {
+          "init_state": 1,
+          "success": true,
+          "lifted_m": 0.094,
+          "steps": 127,
+          "grasp_angle": 90.0
+        },
+        {
+          "init_state": 2,
+          "success": true,
+          "lifted_m": 0.094,
+          "steps": 128,
+          "grasp_angle": 90.0
+        },
+        {
+          "init_state": 3,
+          "success": true,
+          "lifted_m": 0.097,
+          "steps": 147,
+          "grasp_angle": 90.0
+        },
+        {
+          "init_state": 4,
+          "success": true,
+          "lifted_m": 0.098,
+          "steps": 153,
+          "grasp_angle": 90.0
+        }
+      ]
+    },
+    {
+      "task_id": 19,
+      "instruction": "pick up the black bowl next to the cookie box and place it on the plate",
+      "n_success": 4,
+      "n_episodes": 5,
+      "steps_max": 150,
+      "episodes": [
+        {
+          "init_state": 0,
+          "success": false,
+          "lifted_m": 0.1,
+          "steps": 150,
+          "grasp_angle": 90.0
+        },
+        {
+          "init_state": 1,
+          "success": true,
+          "lifted_m": 0.099,
+          "steps": 92,
+          "grasp_angle": 90.0
+        },
+        {
+          "init_state": 2,
+          "success": true,
+          "lifted_m": 0.083,
+          "steps": 109,
+          "grasp_angle": 90.0
+        },
+        {
+          "init_state": 3,
+          "success": true,
+          "lifted_m": 0.084,
+          "steps": 109,
+          "grasp_angle": 90.0
+        },
+        {
+          "init_state": 4,
+          "success": true,
+          "lifted_m": 0.111,
+          "steps": 90,
+          "grasp_angle": 90.0
+        }
+      ]
+    }
+  ]
+}

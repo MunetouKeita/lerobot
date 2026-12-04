@@ -1,0 +1,152 @@
+{
+  "dataset": "vla3dsg/data/spatial_next_train",
+  "n_episodes": 300,
+  "n_frames": 33197,
+  "elapsed_s": 4450,
+  "per_task": [
+    {
+      "task_id": 0,
+      "task": "pick up the black bowl next to the cookie box and place it on the plate",
+      "n_episodes": 25,
+      "n_trials": 75,
+      "rejected_placement": 50,
+      "failed": 0,
+      "too_long": 0,
+      "steps_min": 92,
+      "steps_max": 119,
+      "n_frames": 2569
+    },
+    {
+      "task_id": 1,
+      "task": "pick up the black bowl next to the ramekin and place it on the plate",
+      "n_episodes": 25,
+      "n_trials": 75,
+      "rejected_placement": 50,
+      "failed": 0,
+      "too_long": 0,
+      "steps_min": 105,
+      "steps_max": 137,
+      "n_frames": 2859
+    },
+    {
+      "task_id": 2,
+      "task": "pick up the black bowl next to the ramekin and place it on the plate",
+      "n_episodes": 25,
+      "n_trials": 131,
+      "rejected_placement": 106,
+      "failed": 0,
+      "too_long": 0,
+      "steps_min": 86,
+      "steps_max": 126,
+      "n_frames": 2636
+    },
+    {
+      "task_id": 3,
+      "task": "pick up the black bowl next to the cookie box and place it on the plate",
+      "n_episodes": 25,
+      "n_trials": 135,
+      "rejected_placement": 109,
+      "failed": 1,
+      "too_long": 0,
+      "steps_min": 102,
+      "steps_max": 141,
+      "n_frames": 2954
+    },
+    {
+      "task_id": 4,
+      "task": "pick up the black bowl next to the cookie box and place it on the plate",
+      "n_episodes": 25,
+      "n_trials": 47,
+      "rejected_placement": 22,
+      "failed": 0,
+      "too_long": 0,
+      "steps_min": 92,
+      "steps_max": 117,
+      "n_frames": 2564
+    },
+    {
+      "task_id": 5,
+      "task": "pick up the black bowl next to the ramekin and place it on the plate",
+      "n_episodes": 25,
+      "n_trials": 47,
+      "rejected_placement": 22,
+      "failed": 0,
+      "too_long": 0,
+      "steps_min": 113,
+      "steps_max": 143,
+      "n_frames": 3186
+    },
+    {
+      "task_id": 6,
+      "task": "pick up the black bowl next to the ramekin and place it on the plate",
+      "n_episodes": 25,
+      "n_trials": 106,
+      "rejected_placement": 81,
+      "failed": 0,
+      "too_long": 0,
+      "steps_min": 86,
+      "steps_max": 121,
+      "n_frames": 2615
+    },
+    {
+      "task_id": 7,
+      "task": "pick up the black bowl next to the cookie box and place it on the plate",
+      "n_episodes": 25,
+      "n_trials": 106,
+      "rejected_placement": 81,
+      "failed": 0,
+      "too_long": 0,
+      "steps_min": 118,
+      "steps_max": 139,
+      "n_frames": 3226
+    },
+    {
+      "task_id": 8,
+      "task": "pick up the black bowl next to the cookie box and place it on the plate",
+      "n_episodes": 25,
+      "n_trials": 155,
+      "rejected_placement": 130,
+      "failed": 0,
+      "too_long": 0,
+      "steps_min": 80,
+      "steps_max": 121,
+      "n_frames": 2537
+    },
+    {
+      "task_id": 9,
+      "task": "pick up the black bowl next to the ramekin and place it on the plate",
+      "n_episodes": 25,
+      "n_trials": 155,
+      "rejected_placement": 130,
+      "failed": 0,
+      "too_long": 0,
+      "steps_min": 98,
+      "steps_max": 122,
+      "n_frames": 2713
+    },
+    {
+      "task_id": 10,
+      "task": "pick up the black bowl next to the ramekin and place it on the plate",
+      "n_episodes": 25,
+      "n_trials": 241,
+      "rejected_placement": 216,
+      "failed": 0,
+      "too_long": 0,
+      "steps_min": 95,
+      "steps_max": 145,
+      "n_frames": 2637
+    },
+    {
+      "task_id": 11,
+      "task": "pick up the black bowl next to the cookie box and place it on the plate",
+      "n_episodes": 25,
+      "n_trials": 241,
+      "rejected_placement": 216,
+      "failed": 0,
+      "too_long": 0,
+      "steps_min": 85,
+      "steps_max": 121,
+      "n_frames": 2701
+    }
+  ]
+}
