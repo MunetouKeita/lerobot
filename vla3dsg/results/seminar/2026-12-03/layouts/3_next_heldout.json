@@ -1,0 +1,49 @@
+{
+ "out": "results/seminar/2026-12-03/videos/3_next_heldout.mp4",
+ "title": "学習にない配置: 正解は箱の隣（左奥）のボウル",
+ "crop": "agentview",
+ "groups": [
+  {
+   "label": "SG ありで学習",
+   "color": "#85023E",
+   "videos": [
+    {
+     "caption": "＋SG（箱の隣）",
+     "result": "失敗",
+     "path": "results/s1-l2-spatial-next-nonum/sg/step003000/nr_bp_box1_b1/norel_next/videos/vla3dsg_spatial_next_16/eval_episode_1.mp4",
+     "target": {
+      "suite": "vla3dsg_spatial_next",
+      "task_id": 16,
+      "episode": 1
+     }
+    }
+   ]
+  },
+  {
+   "label": "対照",
+   "color": "#6B7280",
+   "videos": [
+    {
+     "caption": "＋誤った SG",
+     "result": "失敗",
+     "path": "results/s1-l2-spatial-next-nonum/sg/step003000/nr_bp_box1_b1/norel_next_wrong/videos/vla3dsg_spatial_next_16/eval_episode_1.mp4",
+     "target": {
+      "suite": "vla3dsg_spatial_next",
+      "task_id": 16,
+      "episode": 1
+     }
+    },
+    {
+     "caption": "SG なし",
+     "result": "失敗",
+     "path": "results/s1-l2-spatial-next-nonum/sg/step003000/nr_bp_box1_b1/norel/videos/vla3dsg_spatial_next_16/eval_episode_1.mp4",
+     "target": {
+      "suite": "vla3dsg_spatial_next",
+      "task_id": 16,
+      "episode": 1
+     }
+    }
+   ]
+  }
+ ]
+}

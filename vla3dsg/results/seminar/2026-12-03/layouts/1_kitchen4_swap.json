@@ -1,0 +1,55 @@
+{
+ "out": "results/seminar/2026-12-03/videos/1_kitchen4_swap.mp4",
+ "title": "ワインラックの裏の隠れたボウル（左右を入れ替えた配置）",
+ "crop": "agentview",
+ "groups": [
+  {
+   "label": "SG なしで学習",
+   "color": "#6B7280",
+   "videos": [
+    {
+     "caption": "指示文のみ",
+     "result": "失敗",
+     "path": "results/s2-l1-kitchen4/nosg/step004000/swap_hidden_rack/base/videos/vla3dsg_kitchen4_3/eval_episode_0.mp4",
+     "target": {
+      "suite": "vla3dsg_kitchen4",
+      "task_id": 3,
+      "episode": 0
+     }
+    }
+   ]
+  },
+  {
+   "label": "SG ありで学習",
+   "color": "#85023E",
+   "videos": [
+    {
+     "caption": "＋SG（ラックの裏）",
+     "result": "成功",
+     "path": "results/s2-l1-kitchen4/sg/step004000/swap_hidden_rack/base_short/videos/vla3dsg_kitchen4_3/eval_episode_0.mp4",
+     "target": {
+      "suite": "vla3dsg_kitchen4",
+      "task_id": 3,
+      "episode": 0
+     }
+    }
+   ]
+  },
+  {
+   "label": "対照",
+   "color": "#6B7280",
+   "videos": [
+    {
+     "caption": "＋誤った SG",
+     "result": "失敗",
+     "path": "results/s2-l1-kitchen4/sg/step004000/swap_hidden_rack/base_wrong/videos/vla3dsg_kitchen4_3/eval_episode_0.mp4",
+     "target": {
+      "suite": "vla3dsg_kitchen4",
+      "task_id": 3,
+      "episode": 0
+     }
+    }
+   ]
+  }
+ ]
+}

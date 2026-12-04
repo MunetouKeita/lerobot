@@ -1,0 +1,59 @@
+{
+ "out": "results/seminar/2026-12-03/videos/2_next_trained.mp4",
+ "title": "学習した配置: SG の「〇〇の隣」でボウルを選ぶ",
+ "crop": "agentview",
+ "groups": [
+  {
+   "label": "箱が中央のボウルの隣",
+   "color": "#85023E",
+   "videos": [
+    {
+     "caption": "＋SG（箱の隣）",
+     "result": "成功",
+     "path": "results/s1-l2-spatial-next-nonum/sg/step003000/t_np_box1_b1/norel_next/videos/vla3dsg_spatial_next_0/eval_episode_0.mp4",
+     "target": {
+      "suite": "vla3dsg_spatial_next",
+      "task_id": 0,
+      "episode": 0
+     }
+    },
+    {
+     "caption": "＋SG（ラメキンの隣）",
+     "result": "成功",
+     "path": "results/s1-l2-spatial-next-nonum/sg/step003000/t_np_box1_b2/norel_next/videos/vla3dsg_spatial_next_1/eval_episode_0.mp4",
+     "target": {
+      "suite": "vla3dsg_spatial_next",
+      "task_id": 1,
+      "episode": 0
+     }
+    }
+   ]
+  },
+  {
+   "label": "箱とラメキンを入れ替え",
+   "color": "#85023E",
+   "videos": [
+    {
+     "caption": "＋SG（ラメキンの隣）",
+     "result": "成功",
+     "path": "results/s1-l2-spatial-next-nonum/sg/step003000/t_np_box2_b1/norel_next/videos/vla3dsg_spatial_next_2/eval_episode_0.mp4",
+     "target": {
+      "suite": "vla3dsg_spatial_next",
+      "task_id": 2,
+      "episode": 0
+     }
+    },
+    {
+     "caption": "＋SG（箱の隣）",
+     "result": "成功",
+     "path": "results/s1-l2-spatial-next-nonum/sg/step003000/t_np_box2_b2/norel_next/videos/vla3dsg_spatial_next_3/eval_episode_0.mp4",
+     "target": {
+      "suite": "vla3dsg_spatial_next",
+      "task_id": 3,
+      "episode": 0
+     }
+    }
+   ]
+  }
+ ]
+}
