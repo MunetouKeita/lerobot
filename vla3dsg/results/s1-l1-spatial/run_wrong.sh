@@ -2,7 +2,7 @@
 # 段階 1（5-3 の追加）: SG ありで学習したモデル（更新 3,000 回）に、誤った SG（norel_wrong: 位置関係なし＋もう一方のボウルの関係を対象の名前で書いた SG）
 # を与えて評価する。SG の中身を読んでボウルを選んでいるかの対照。6000ada の GPU 4 枚（1 枚に 1 つずつ）:
 #   setsid nohup vla3dsg/results/s1-l1-spatial/run_wrong.sh > vla3dsg/results/s1-l1-spatial/run_wrong.log 2>&1 < /dev/null &
-cd "$(dirname "$0")/../../../.." || exit 1
+cd "$(dirname "$0")/../../.." || exit 1
 EXP=s1-l1-spatial
 REC=vla3dsg/results/$EXP
 export PATH=$HOME/.local/bin:$PATH UV_PROJECT_ENVIRONMENT=$HOME/environments/lerobot-vla3dsg

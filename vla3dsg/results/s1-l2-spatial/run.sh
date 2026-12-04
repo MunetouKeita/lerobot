@@ -7,7 +7,7 @@
 #   ① で学習（s1-l1-spatial-human）: ①（人が書いた関係での汎化の比較）
 # 各 20 本、最大 280 ステップ。6000ada の GPU 2 枚に、1 枚 1 つずつ評価を割り当てる。各工程を status.log に記録する。
 #   setsid nohup vla3dsg/results/s1-l2-spatial/run.sh > vla3dsg/results/s1-l2-spatial/logs/run.log 2>&1 < /dev/null &
-cd "$(dirname "$0")/../../../.." || exit 1
+cd "$(dirname "$0")/../../.." || exit 1
 EXP=spatial_heldout
 REC=vla3dsg/results/$EXP
 export PATH=$HOME/.local/bin:$PATH UV_PROJECT_ENVIRONMENT=$HOME/environments/lerobot-vla3dsg

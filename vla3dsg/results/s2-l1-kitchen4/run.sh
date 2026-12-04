@@ -10,7 +10,7 @@
 # 評価: 更新 1,000 回ごとに 6 タスク × 20 本（最大 400 ステップ）。最後のチェックポイントは SG ありに誤った SG（base_wrong）も与える。
 #       評価は 1 枚に 1 つずつ。評価が済んだ途中のチェックポイントは消す。各工程を status.log に記録する。
 #   setsid nohup vla3dsg/results/s2-l1-kitchen4/run.sh > vla3dsg/results/s2-l1-kitchen4/logs/run.log 2>&1 < /dev/null &
-cd "$(dirname "$0")/../../../.." || exit 1
+cd "$(dirname "$0")/../../.." || exit 1
 EXP=s2-l1-kitchen4
 REC=vla3dsg/results/$EXP
 export PATH=$HOME/.local/bin:$PATH UV_PROJECT_ENVIRONMENT=$HOME/environments/lerobot-vla3dsg

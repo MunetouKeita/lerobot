@@ -4,7 +4,7 @@
 # SG なしの比較は同じモデルで SG を外す（norel）。公式の指示文の力（base）と、誤った SG（norel_wrong）も最後のチェックポイントで評価する。
 # 6000ada の GPU 4 枚（GPUS_OVERRIDE="0 1" で 2 枚）。更新 1,000 回ごとのチェックポイントを ③（norel_short）で評価し、済んだ途中のものは消す:
 #   setsid nohup vla3dsg/results/s1-l1-spatial-mix/run.sh > vla3dsg/results/s1-l1-spatial-mix/logs/run.log 2>&1 < /dev/null &
-cd "$(dirname "$0")/../../../.." || exit 1
+cd "$(dirname "$0")/../../.." || exit 1
 EXP=s1-l1-spatial-mix
 REC=vla3dsg/results/$EXP
 export PATH=$HOME/.local/bin:$PATH UV_PROJECT_ENVIRONMENT=$HOME/environments/lerobot-vla3dsg

@@ -5,7 +5,7 @@
 # 更新 500 回ごとのチェックポイントを評価する（1 枚に 1 つずつ）。評価が済んだ途中のチェックポイントは消す。各工程を status.log に記録する。
 # データセットは手元で作って送っておく:
 #   setsid nohup vla3dsg/results/s1-l1-spatial/run.sh > vla3dsg/results/s1-l1-spatial/logs/run.log 2>&1 < /dev/null &
-cd "$(dirname "$0")/../../../.." || exit 1
+cd "$(dirname "$0")/../../.." || exit 1
 EXP=s1-l1-spatial
 REC=vla3dsg/results/$EXP
 export PATH=$HOME/.local/bin:$PATH UV_PROJECT_ENVIRONMENT=$HOME/environments/lerobot-vla3dsg

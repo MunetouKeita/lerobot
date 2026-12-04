@@ -2,7 +2,7 @@
 # s0-spatial: vla3dsg_spatial の 10 タスク × 2 条件（base・norel）を学習前のモデルで評価する（学習サーバの GPU 4 枚）。
 # 各 GPU が (タスク, 条件) の組を順に受け持つ。各工程を status.log に記録し、セッションが切れても進む。
 #   setsid nohup vla3dsg/results/s0-spatial/run.sh > vla3dsg/results/s0-spatial/logs/run.log 2>&1 &
-cd "$(dirname "$0")/../../../.." || exit 1
+cd "$(dirname "$0")/../../.." || exit 1
 REC=vla3dsg/results/s0-spatial
 export PATH=$HOME/.local/bin:$PATH UV_PROJECT_ENVIRONMENT=$HOME/environments/lerobot-vla3dsg
 export __EGL_VENDOR_LIBRARY_FILENAMES=$HOME/.config/egl/10_nvidia.json
