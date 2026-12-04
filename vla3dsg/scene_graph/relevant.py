@@ -13,6 +13,7 @@
 1 本目は候補の先頭とし、同じ種類の別の物体にも当てはまる限り、それを最も多く除ける候補を足す。
 """
 
+import re
 from collections import Counter
 from typing import Any
 
@@ -101,6 +102,31 @@ def build_relevant_scene_graph(env: Any, subject: str | None = None) -> SceneGra
     relations: list[Relation] = [(names[subject], rel, other) for rel, other in chosen]
     nodes = [names[subject]] + [o for _, o in chosen]
     return SceneGraph(nodes=nodes, relations=relations, target=names[target_id])
+
+
+def _next_to(env: Any, subject: str, names: dict[str, str], positions: dict) -> Relation | None:
+    """subject に最も近い、動かせる物体（同じ種類と行き先は除く）との "next to"（s1-l2-spatial-next の手がかり）。"""
+    same = {i for i in env.objects_dict if i in names and _category(env, i) == _category(env, subject)}
+    cues = [i for i in env.objects_dict if i in names and i not in same and i not in env.obj_of_interest[1:]]
+    if not cues:
+        return None
+    nearest = min(cues, key=lambda i: np.linalg.norm(positions[subject][:2] - positions[i][:2]))
+    return (names[subject], "next to", names[nearest])
+
+
+def build_next_to_scene_graph(env: Any, wrong: bool = False) -> SceneGraph:
+    """掴む対象の隣の物体だけの SG（norel_next）。wrong=True では、もう一方の同じ種類の物体の隣の物体を、対象の名前で書く（norel_next_wrong）。"""
+    names = _display_names(env)
+    positions = {i: _position(env, i) for i in names}
+    target_id = next(i for i in env.obj_of_interest if i in env.objects_dict)
+    subject = target_id
+    if wrong:
+        subject = next(i for i in sorted(env.objects_dict) if i != target_id and i in names and _category(env, i) == _category(env, target_id))
+    rel = _next_to(env, subject, names, positions)
+    # 番号（black bowl 1 など）は配置と対応しうるため外す
+    label = re.sub(r" \d+$", "", names[target_id])
+    relations: list[Relation] = [(label, rel[1], rel[2])] if rel else []
+    return SceneGraph(nodes=[label] + [r[2] for r in relations], relations=relations, target=label)
 
 
 _OPPOSITE = {"behind": "in front of", "in front of": "behind", "left of": "right of", "right of": "left of"}

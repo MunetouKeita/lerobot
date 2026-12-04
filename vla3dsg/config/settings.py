@@ -160,6 +160,21 @@ DEMO_TASK_SPECS = {
         }
         for k in range(10)
     },
+    # s1-l2-spatial-next: ボウル 2 つを公式の位置（中央 t・皿の隣 np・ラメキンの隣 nr・皿とラメキンの間 bp・箱の隣 nb）に置き、
+    # 箱とラメキンを各ボウルの隣に置く。task = 組 × 4 + (箱がボウル 2 の隣なら 2) + (正解がボウル 2 なら 1)。組の順は
+    # t-np・t-nr・t-bp（学習）、t-nb・nr-bp（評価）。掴む向きは vla3dsg_spatial の同じ位置に合わせる
+    "vla3dsg_spatial_next": {
+        k: {
+            "target": f"akita_black_bowl_{k % 2 + 1}",
+            "dest": "plate_1",
+            "via": [],
+            "grasp_angles": {"t": (70.0, 110.0), "nb": (75.0, 115.0)}.get(
+                [("t", "np"), ("t", "nr"), ("t", "bp"), ("t", "nb"), ("nr", "bp")][k // 4][k % 2], (75.0, 105.0)
+            ),
+            "grasp_yaw_deg": 0.0,
+        }
+        for k in range(20)
+    },
     # 実験1 の追加検証: 標準から、ボウルか皿の一方だけを動かしたシーン
     "vla3dsg_goal_layout": {
         **{k: {"target": "akita_black_bowl_1", "dest": "plate_1", "via": [], "grasp_yaw_deg": 90.0} for k in (0, 1, 3, 4, 6)},
@@ -190,6 +205,9 @@ PROMPT_CONDITIONS = {
 PROMPT_CONDITIONS["norel"] = "公式の指示文から対象の位置関係を外したもの（例: pick up the black bowl and place it on the plate）"
 PROMPT_CONDITIONS["norel_short"] = "norel + 掴む対象を見分ける最小の関係だけの SG（三つ組）"
 PROMPT_CONDITIONS["norel_wrong"] = "norel + 対象には当てはまらない関係の SG（三つ組）（学習後に SG の中身を読んでいるかの対照）"
+# 手がかりを「隣」に限った条件（s1-l2-spatial-next。向きの関係を使わない）
+PROMPT_CONDITIONS["norel_next"] = "norel + 掴む対象に最も近い動かせる物体（同じ種類と行き先を除く）との next to だけの SG"
+PROMPT_CONDITIONS["norel_next_wrong"] = "norel + もう一方の同じ種類の物体の隣の物体を、対象の名前で書いた SG（norel_next の対照）"
 # 位置関係を外す書き換え（正規化した指示文に順に当て、最初に一致したものを使う。一致しなければエラー）
 NOREL_PATTERNS = [
     (r"^pick up the black bowl .+ and place it on the plate$", "pick up the black bowl and place it on the plate"),

@@ -20,7 +20,7 @@ from lerobot.policies.molmoact2.processor_molmoact2 import _normalize_question_t
 from vla3dsg.config import settings
 from vla3dsg.scene_graph import textify
 from vla3dsg.scene_graph.builder import build_scene_graph
-from vla3dsg.scene_graph.relevant import build_relevant_scene_graph, build_wrong_scene_graph
+from vla3dsg.scene_graph.relevant import build_next_to_scene_graph, build_relevant_scene_graph, build_wrong_scene_graph
 
 _installed = False
 # 実際に使ったプロンプトの記録（run_eval.py が prompts.jsonl に保存する）
@@ -57,7 +57,10 @@ def compose_prompt(instruction: str, condition: str, env: Any) -> str:
         base = _remove_relation(base)
     if condition in ("base", "norel"):
         return base
-    given = build_wrong_scene_graph(env) if condition.endswith("_wrong") else build_relevant_scene_graph(env)
+    if condition.startswith("norel_next"):
+        given = build_next_to_scene_graph(env, wrong=condition.endswith("_wrong"))
+    else:
+        given = build_wrong_scene_graph(env) if condition.endswith("_wrong") else build_relevant_scene_graph(env)
     return f"{base}. {settings.PROMPT_SG_LABEL}: {textify.to_triples(given)}"
 
 
