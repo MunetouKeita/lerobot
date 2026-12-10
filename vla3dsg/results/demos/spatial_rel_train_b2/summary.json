@@ -1,0 +1,56 @@
+{
+  "dataset": "vla3dsg/data/spatial_rel_train_b2",
+  "n_episodes": 200,
+  "n_frames": 23445,
+  "elapsed_s": 1613,
+  "per_task": [
+    {
+      "task_id": 2,
+      "task": "pick up the black bowl on the cookie box and place it on the plate",
+      "n_episodes": 50,
+      "n_trials": 51,
+      "rejected_placement": 1,
+      "failed": 0,
+      "too_long": 0,
+      "steps_min": 96,
+      "steps_max": 127,
+      "n_frames": 5479
+    },
+    {
+      "task_id": 6,
+      "task": "pick up the black bowl on the cookie box and place it on the plate",
+      "n_episodes": 50,
+      "n_trials": 51,
+      "rejected_placement": 0,
+      "failed": 1,
+      "too_long": 0,
+      "steps_min": 109,
+      "steps_max": 160,
+      "n_frames": 6591
+    },
+    {
+      "task_id": 10,
+      "task": "pick up the black bowl on the cookie box and place it on the plate",
+      "n_episodes": 50,
+      "n_trials": 51,
+      "rejected_placement": 1,
+      "failed": 0,
+      "too_long": 0,
+      "steps_min": 93,
+      "steps_max": 125,
+      "n_frames": 5219
+    },
+    {
+      "task_id": 14,
+      "task": "pick up the black bowl on the cookie box and place it on the plate",
+      "n_episodes": 50,
+      "n_trials": 51,
+      "rejected_placement": 0,
+      "failed": 1,
+      "too_long": 0,
+      "steps_min": 106,
+      "steps_max": 145,
+      "n_frames": 6156
+    }
+  ]
+}

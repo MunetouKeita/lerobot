@@ -1,0 +1,13 @@
+{
+  "src": "spatial_rel_train_b1",
+  "condition": "base",
+  "n_episodes": 200,
+  "n_tasks": 2,
+  "sg_matches_generation": "198/200",
+  "max_tokens": 16,
+  "git": {
+    "commit": "3ee501cfcf64008dde04fdea6331047995e2e2e1",
+    "upstream_base": "200ee53596d464bd28f6595cdb31be69a2b5e379",
+    "dirty": true
+  }
+}
