@@ -214,17 +214,27 @@ def sample_init_state(env: OffScreenRenderEnv, seed: int, check: bool = True, ma
     return env.get_sim_state()
 
 
-def too_close(env: OffScreenRenderEnv, state: np.ndarray, min_distance: float) -> bool:
+def too_close(env: OffScreenRenderEnv, state: np.ndarray, min_distance: float, allowed_on: dict[str, str] | None = None) -> bool:
     """評価と同じく初期状態から落ち着かせた後、動かせる物体どうしが min_distance より近いか、
     物体がテーブル以外の物（ほかの物体・固定物）に乗っている・触れているか、待つあいだに大きく動いたか。
 
     保存した状態では問題がなくても、読み込んで待つとコンロに乗る・隣の物体にもたれる・皿と重なった物体が弾かれてテーブルの外へ
     落ちることがある（MuJoCo の状態の読み込みが、保存したときの動きを完全には再現しない）ため、評価と同じ手順で確かめる。
+
+    allowed_on（{物体: 乗せる相手}）を渡すと、その組だけは乗っていてよく（乗っていなければ除く）、その組の距離と接触は見ない。
     """
+    allowed_on = allowed_on or {}
+    pairs = {frozenset(p) for p in allowed_on.items()}
     env.reset()
     env.set_init_state(state)
     e = env.env
-    if _support_relations(e, _display_names(e)):
+    names = _display_names(e)
+
+    def bad_support() -> bool:
+        sup = _support_relations(e, names)
+        return set(sup) != set(allowed_on) or any(names[allowed_on[k]] not in sup[k][1] for k in sup)
+
+    if bad_support():
         return True
     start = body_positions(env)
     for _ in range(settings.LIBERO_NUM_STEPS_WAIT):
@@ -233,9 +243,9 @@ def too_close(env: OffScreenRenderEnv, state: np.ndarray, min_distance: float) -
     ids = list(pos)
     if any(np.linalg.norm(pos[k] - start[k]) > settings.CUSTOM_TASK_MAX_SETTLE_MOVE for k in ids):
         return True
-    if any(np.linalg.norm(pos[a][:2] - pos[b][:2]) < min_distance for i, a in enumerate(ids) for b in ids[i + 1 :]):
+    if any(np.linalg.norm(pos[a][:2] - pos[b][:2]) < min_distance for i, a in enumerate(ids) for b in ids[i + 1 :] if frozenset((a, b)) not in pairs):
         return True
-    if _support_relations(e, _display_names(e)):
+    if bad_support():
         return True
     owners = sorted([*e.objects_dict, *e.fixtures_dict], key=len, reverse=True)
     model, data = e.sim.model._model, e.sim.data._data
@@ -246,6 +256,6 @@ def too_close(env: OffScreenRenderEnv, state: np.ndarray, min_distance: float) -
 
     for c in data.contact[: data.ncon]:
         a, b = owner(c.geom1), owner(c.geom2)
-        if a and b and a != b and (a in e.objects_dict or b in e.objects_dict) and "table" not in a + b:
+        if a and b and a != b and (a in e.objects_dict or b in e.objects_dict) and "table" not in a + b and frozenset((a, b)) not in pairs:
             return True
     return False

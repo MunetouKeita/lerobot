@@ -20,7 +20,12 @@ from lerobot.policies.molmoact2.processor_molmoact2 import _normalize_question_t
 from vla3dsg.config import settings
 from vla3dsg.scene_graph import textify
 from vla3dsg.scene_graph.builder import build_scene_graph
-from vla3dsg.scene_graph.relevant import build_next_to_scene_graph, build_relevant_scene_graph, build_wrong_scene_graph
+from vla3dsg.scene_graph.relevant import (
+    build_next_to_scene_graph,
+    build_relation_scene_graph,
+    build_relevant_scene_graph,
+    build_wrong_scene_graph,
+)
 
 _installed = False
 # 実際に使ったプロンプトの記録（run_eval.py が prompts.jsonl に保存する）
@@ -52,12 +57,16 @@ def compose_prompt(instruction: str, condition: str, env: Any) -> str:
     """
     if condition not in settings.PROMPT_CONDITIONS:
         raise ValueError(f"Unknown prompt condition {condition!r}. Expected one of {list(settings.PROMPT_CONDITIONS)}")
-    base = _normalize_question_text(instruction)
+    base = base_full = _normalize_question_text(instruction)
     if condition.startswith("norel"):
         base = _remove_relation(base)
     if condition in ("base", "norel"):
         return base
-    if condition.startswith("norel_next"):
+    if condition.startswith("norel_rel"):
+        # 関係（on / next to）は元の指示文から取り、相手の物体はシミュレータの状態から決める
+        relation = "next to" if " next to " in base_full else "on"
+        given = build_relation_scene_graph(env, relation, wrong=condition.endswith("_wrong"))
+    elif condition.startswith("norel_next"):
         given = build_next_to_scene_graph(env, wrong=condition.endswith("_wrong"))
     else:
         given = build_wrong_scene_graph(env) if condition.endswith("_wrong") else build_relevant_scene_graph(env)

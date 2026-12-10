@@ -175,6 +175,23 @@ DEMO_TASK_SPECS = {
         }
         for k in range(20)
     },
+    # s1-l3-spatial: 箱とラメキンを前後に隣り合わせにし、ボウル 1 をラメキンの上、ボウル 2 を箱の上に置く。task = 配置 × 4 + j
+    # （配置は y = -0.05 で箱が奥 bk・手前 bf、y = +0.06 で箱が奥 lbk・手前 lbf。j = 0 ラメキンの上・1 箱の隣（どちらもボウル 1）・
+    # 2 箱の上・3 ラメキンの隣（ボウル 2、評価だけ））。左右に並べるとラメキンの上のボウルが滑り落ちるため使わない。
+    # 掴む向きは公式デモと同じく左の縁を回さずに掴む（公式のラメキンの上の向き -45〜-10° では 1/5 しか成功しなかった）
+    "vla3dsg_spatial_rel": {
+        k: {
+            "target": f"akita_black_bowl_{k % 4 // 2 + 1}",
+            "dest": "plate_1",
+            "via": [],
+            "grasp_angles": (75.0, 105.0),
+            "grasp_yaw_deg": 0.0,
+            # ラメキンの上のボウルは、低い位置を掴むとラメキンも一緒に挟んで持ち上げるため、高めを掴む
+            **({"grasp_dz": 0.025} if k % 4 < 2 else {}),
+            "max_settle_move": 0.05,
+        }
+        for k in range(16)
+    },
     # 実験1 の追加検証: 標準から、ボウルか皿の一方だけを動かしたシーン
     "vla3dsg_goal_layout": {
         **{k: {"target": "akita_black_bowl_1", "dest": "plate_1", "via": [], "grasp_yaw_deg": 90.0} for k in (0, 1, 3, 4, 6)},
@@ -208,6 +225,9 @@ PROMPT_CONDITIONS["norel_wrong"] = "norel + 対象には当てはまらない関
 # 手がかりを「隣」に限った条件（s1-l2-spatial-next。向きの関係を使わない）
 PROMPT_CONDITIONS["norel_next"] = "norel + 掴む対象に最も近い動かせる物体（同じ種類と行き先を除く）との next to だけの SG"
 PROMPT_CONDITIONS["norel_next_wrong"] = "norel + もう一方の同じ種類の物体の隣の物体を、対象の名前で書いた SG（norel_next の対照）"
+# 関係と物体の組み合わせ（s1-l3-spatial。レベル 3）
+PROMPT_CONDITIONS["norel_rel"] = "norel + 元の指示文の関係（on / next to）で、対象が乗っている物体か隣の物体を書いた SG"
+PROMPT_CONDITIONS["norel_rel_wrong"] = "norel + 同じ関係で相手の物体を入れ替えた SG（もう一方のボウルを表す。norel_rel の対照）"
 # 位置関係を外す書き換え（正規化した指示文に順に当て、最初に一致したものを使う。一致しなければエラー）
 NOREL_PATTERNS = [
     (r"^pick up the black bowl .+ and place it on the plate$", "pick up the black bowl and place it on the plate"),

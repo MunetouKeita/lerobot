@@ -16,6 +16,8 @@
 
 --min-distance を付けると、評価と同じく初期状態から落ち着かせた後に、動かせる物体どうしの水平距離がそれより近い配置と、
 物体がほかの物体・固定物（皿・コンロなど）に乗った・触れた配置を除く（ボウルを広い範囲に置く学習用のシーン。範囲が他の物体と重なるため）。
+--allow-on <物体>=<相手> を付けると、その組だけは乗っていてよい（乗っていなければ除く。ボウルを箱やラメキンに乗せるシーン）。
+ラメキンの上のボウルは置いた直後に滑るため、--max-settle-move で落ち着くまでの移動の上限を広げる。
 
 --copy-init を付けると、配置を変えず元のタスクの公式の初期状態をそのまま使う（vla3dsg_goal の standard）。
 --goal-object を付けると、掴む対象（BDDL の :obj_of_interest と :goal）をその物体に替える（vla3dsg_spatial の、同じ配置で
@@ -76,6 +78,10 @@ def main() -> None:
     parser.add_argument("--copy-init", action="store_true", help="LIBERO のタスクの公式の初期状態をそのまま使う（配置を変えない対照用）")
     parser.add_argument("--min-distance", type=float, help="動かせる物体どうしの水平距離の下限（m）。乗った配置も除く")
     parser.add_argument(
+        "--allow-on", action="append", default=[], help="--min-distance で、乗っていてよい組 <物体>=<相手>（乗っていなければ除く。複数可）"
+    )
+    parser.add_argument("--max-settle-move", type=float, help="置いた直後に落ち着くまでの水平移動の上限（m。省略時は settings の既定値）")
+    parser.add_argument(
         "--max-trials-factor", type=int, default=settings.CUSTOM_TASK_MAX_TRIALS_FACTOR, help="有効な配置が n_init の何倍の試行で集まらなければ中止するか"
     )
     parser.add_argument("--max-steps", type=int, help="評価の最大ステップ数（省略時は既存の tasks.json の値、なければ settings の既定値）")
@@ -86,6 +92,7 @@ def main() -> None:
     if args.overview:
         print(f"saved: {render_overview(args.suite)}")
         return
+    allowed_on = dict(a.split("=", 1) for a in args.allow_on)
     for required in ("name", "base", "language", "target"):
         if getattr(args, required) is None:
             parser.error(f"--{required} が必要")
@@ -132,9 +139,9 @@ def main() -> None:
     while len(states) < n_target:
         if seed >= n_target * args.max_trials_factor:
             raise RuntimeError(f"有効な配置が集まらない（{len(states)}/{n_target}、除外 {rejected}）。配置範囲を見直すこと")
-        state = sample_init_state(env, seed)
+        state = sample_init_state(env, seed, max_move=args.max_settle_move)
         seed += 1
-        if state is None or (args.min_distance is not None and too_close(env, state, args.min_distance)):
+        if state is None or (args.min_distance is not None and too_close(env, state, args.min_distance, allowed_on)):
             rejected += 1
             continue
         vis = visibility(env, args.target, args.occluder)
@@ -188,6 +195,8 @@ def main() -> None:
             "removed_objects": args.remove_object,
             "added_objects": args.add_object,
             "min_distance": args.min_distance,
+            **({"allowed_on": allowed_on} if allowed_on else {}),
+            **({"max_settle_move": args.max_settle_move} if args.max_settle_move else {}),
             "visibility": stats,
         }
         # 作り直すときは同じ位置に置く（タスク ID は settings.DEMO_TASK_SPECS などで番号で参照されるため）

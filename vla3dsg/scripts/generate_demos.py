@@ -84,6 +84,7 @@ def run_scripted(env: OffScreenRenderEnv, obs: dict, demo: dict, rng: np.random.
 
     grasp_angles があれば、縁を掴む向きをその範囲から選ぶ（rng を渡すとランダム、渡さないと中央）。
     grasp_angles_by_x・grasp_angles_by_y があれば、対象の x・y の位置で範囲を切り替える（((上限, (lo, hi)), ...)。上限 None は残り全部）。
+    grasp_dz があれば、縁を掴む高さ（ボウルの中心から）をそれにする。
     """
     offset, yaw = demo.get("grasp_offset", settings.SCRIPTED_GRASP_OFFSET), demo.get("grasp_yaw_deg", 0.0)
     angle = None
@@ -96,6 +97,8 @@ def run_scripted(env: OffScreenRenderEnv, obs: dict, demo: dict, rng: np.random.
         lo, hi = ranges
         angle = float(rng.uniform(lo, hi)) if rng is not None else (lo + hi) / 2
         offset, yaw = rim_grasp(angle)
+        if "grasp_dz" in demo:  # 縁を掴む高さ（ラメキンの上のボウルは低いとラメキンも一緒に挟む）
+            offset = (offset[0], offset[1], demo["grasp_dz"])
         # 手先の向きを指定したタスクは、縁の向きに合わせて回さない（公式デモはほとんど回さずに掴む）
         yaw = demo.get("grasp_yaw_deg", yaw)
     result = pick_and_place(
@@ -187,11 +190,11 @@ def generate(args: argparse.Namespace, suite_dir: Path, spec: dict) -> None:
         while n_saved < args.n_episodes:
             if seed - args.seed_start >= args.n_episodes * settings.DEMO_MAX_TRIALS_FACTOR:
                 raise RuntimeError(f"task {task_id}: 成功したデモが集まらない（{n_saved}/{args.n_episodes}、{counts}）")
-            state = sample_init_state(env, seed, max_move=demo.get("max_settle_move"))
+            state = sample_init_state(env, seed, max_move=demo.get("max_settle_move", task.get("max_settle_move")))
             seed += 1
             # 評価の初期状態と同じ基準で配置を除く（make_custom_task.py --min-distance）
             min_distance = task.get("min_distance")
-            if state is None or (min_distance is not None and too_close(env, state, min_distance)):
+            if state is None or (min_distance is not None and too_close(env, state, min_distance, task.get("allowed_on"))):
                 counts["rejected_placement"] += 1
                 continue
             env.reset()
