@@ -1,0 +1,43 @@
+{
+ "out": "results/seminar/2026-12-10/videos/1_l3_trained.mp4",
+ "title": "学習した組み合わせ: 同じ画像で SG だけを変える",
+ "crop": "agentview",
+ "groups": [
+  {
+   "label": "SG ありで学習",
+   "color": "#85023E",
+   "videos": [
+    {
+     "caption": "SG（ラメキンの上）",
+     "result": "成功",
+     "path": "results/s1-l3-spatial/sg/step004000/bk_b1_on/norel_rel/videos/vla3dsg_spatial_rel_0/eval_episode_1.mp4",
+     "target": {
+      "suite": "vla3dsg_spatial_rel",
+      "task_id": 0,
+      "episode": 1
+     }
+    },
+    {
+     "caption": "SG（箱の隣）",
+     "result": "成功",
+     "path": "results/s1-l3-spatial/sg/step004000/bk_b1_next/norel_rel/videos/vla3dsg_spatial_rel_1/eval_episode_1.mp4",
+     "target": {
+      "suite": "vla3dsg_spatial_rel",
+      "task_id": 1,
+      "episode": 1
+     }
+    },
+    {
+     "caption": "SG（箱の上）",
+     "result": "成功",
+     "path": "results/s1-l3-spatial/sg/step004000/bk_b2_on/norel_rel/videos/vla3dsg_spatial_rel_2/eval_episode_1.mp4",
+     "target": {
+      "suite": "vla3dsg_spatial_rel",
+      "task_id": 2,
+      "episode": 1
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,49 @@
+{
+ "out": "results/seminar/2026-12-10/videos/2_l3_heldout.mp4",
+ "title": "学習にない組み合わせ: 正解はラメキンの隣（箱の上）のボウル",
+ "crop": "agentview",
+ "groups": [
+  {
+   "label": "学習にない組み合わせを与える",
+   "color": "#85023E",
+   "videos": [
+    {
+     "caption": "SG（ラメキンの隣）",
+     "result": "失敗",
+     "path": "results/s1-l3-spatial/sg/step004000/bk_b2_next/norel_rel/videos/vla3dsg_spatial_rel_3/eval_episode_1.mp4",
+     "target": {
+      "suite": "vla3dsg_spatial_rel",
+      "task_id": 3,
+      "episode": 1
+     }
+    },
+    {
+     "caption": "人の言葉（ラメキンの隣）",
+     "result": "失敗",
+     "path": "results/s1-l3-spatial/base/step004000/bk_b2_next/base/videos/vla3dsg_spatial_rel_3/eval_episode_1.mp4",
+     "target": {
+      "suite": "vla3dsg_spatial_rel",
+      "task_id": 3,
+      "episode": 1
+     }
+    }
+   ]
+  },
+  {
+   "label": "参考",
+   "color": "#6B7280",
+   "videos": [
+    {
+     "caption": "SG なし",
+     "result": "成功",
+     "path": "results/s1-l3-spatial/sg/step004000/bk_b2_next/norel/videos/vla3dsg_spatial_rel_3/eval_episode_1.mp4",
+     "target": {
+      "suite": "vla3dsg_spatial_rel",
+      "task_id": 3,
+      "episode": 1
+     }
+    }
+   ]
+  }
+ ]
+}
