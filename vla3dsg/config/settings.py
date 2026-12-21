@@ -192,6 +192,20 @@ DEMO_TASK_SPECS = {
         }
         for k in range(16)
     },
+    # s1-l3-spatial-tray: ボウル 1 をコンロの上、ボウル 2 を皿の上に置き、木のトレーへ運ぶ（皿とコンロは左右に隣り合わせ）。
+    # task = 配置 × 4 + j（配置は手前の列で皿が左 fl・右 fr、奥の列で皿が左 bl・右 br。j = 0 コンロの上・1 皿の隣（ボウル 1）・
+    # 2 皿の上・3 コンロの隣（ボウル 2、評価だけ））。初期姿勢の手首カメラに 2 つのボウルが映る範囲に置く
+    "vla3dsg_spatial_rel2": {
+        k: {
+            "target": f"akita_black_bowl_{k % 4 // 2 + 1}",
+            "dest": "wooden_tray_1",
+            "via": [],
+            "grasp_angles": (75.0, 105.0),
+            "grasp_yaw_deg": 0.0,
+            "max_settle_move": 0.05,
+        }
+        for k in range(16)
+    },
     # 実験1 の追加検証: 標準から、ボウルか皿の一方だけを動かしたシーン
     "vla3dsg_goal_layout": {
         **{k: {"target": "akita_black_bowl_1", "dest": "plate_1", "via": [], "grasp_yaw_deg": 90.0} for k in (0, 1, 3, 4, 6)},
@@ -231,6 +245,7 @@ PROMPT_CONDITIONS["norel_rel_wrong"] = "norel + 同じ関係で相手の物体�
 # 位置関係を外す書き換え（正規化した指示文に順に当て、最初に一致したものを使う。一致しなければエラー）
 NOREL_PATTERNS = [
     (r"^pick up the black bowl .+ and place it on the plate$", "pick up the black bowl and place it on the plate"),
+    (r"^pick up the black bowl .+ and place it in the tray$", "pick up the black bowl and place it in the tray"),  # vla3dsg_spatial_rel2
 ]
 # 自作スイートのタスク名の表示名（確認用の資料・表）
 SCENE_LABELS = {

@@ -131,14 +131,19 @@ def build_next_to_scene_graph(env: Any, wrong: bool = False) -> SceneGraph:
 
 def build_relation_scene_graph(env: Any, relation: str, wrong: bool = False) -> SceneGraph:
     """関係を指定した SG（norel_rel。s1-l3-spatial）。relation が "on" なら対象が乗っている物体、"next to" なら対象の隣の物体
-    （乗っている物体・同じ種類・行き先を除いて最も近い動かせる物体）。wrong=True では相手を入れ替える
+    （乗っている物体・同じ種類・行き先を除いて最も近い、動かせる物体か何かを乗せている固定物）。wrong=True では相手を入れ替える
     （on なら隣の物体、next to なら乗っている物体。どちらも、もう一方の同じ種類の物体を表す関係になる）。"""
     names = _display_names(env)
     positions = {i: _position(env, i) for i in names}
     target_id = next(i for i in env.obj_of_interest if i in env.objects_dict)
     support = _support_relations(env, names)
-    under = next(i for i in env.objects_dict if i in names and names[i] == support[target_id][1].removeprefix("the "))
-    cues = [i for i in env.objects_dict if i in names and i != under and _category(env, i) != _category(env, target_id) and i not in env.obj_of_interest[1:]]
+    by_name = {v: k for k, v in names.items()}
+    under = by_name[support[target_id][1].removeprefix("the ")]
+    # 固定物は、何かを乗せているもの（コンロなど）だけを相手の候補にする（棚などの背景は除く）
+    supporting = {by_name.get(s[1].removeprefix("the ")) for s in support.values()} - {None}
+    movable = [i for i in env.objects_dict if i in names and _category(env, i) != _category(env, target_id)]
+    fixtures = [i for i in supporting if i not in env.objects_dict]
+    cues = [i for i in movable + fixtures if i != under and i not in env.obj_of_interest[1:]]
     beside = min(cues, key=lambda i: np.linalg.norm(positions[target_id][:2] - positions[i][:2]))
     obj = {"on": under, "next to": beside}[relation]
     if wrong:

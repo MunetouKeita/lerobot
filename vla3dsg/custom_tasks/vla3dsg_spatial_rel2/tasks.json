@@ -1,0 +1,581 @@
+{
+  "max_steps": 300,
+  "tasks": [
+    {
+      "name": "fl_b1_on",
+      "language": "pick up the black bowl on the stove and place it in the tray",
+      "bddl_file": "fl_b1_on.bddl",
+      "init_states_file": "fl_b1_on.pruned_init",
+      "base": "vla3dsg_spatial_rel2/base.bddl",
+      "regions": [
+        "plate_region=-0.025,0.085,-0.015,0.095",
+        "stove_region=-0.195,-0.105,-0.185,-0.095"
+      ],
+      "official_init": false,
+      "goal_object": "akita_black_bowl_1",
+      "removed_objects": [],
+      "added_objects": [],
+      "min_distance": 0.1,
+      "allowed_on": {
+        "akita_black_bowl_1": "flat_stove_1",
+        "akita_black_bowl_2": "plate_1"
+      },
+      "max_settle_move": 0.05,
+      "visibility": {
+        "target": "akita_black_bowl_1",
+        "occluder": null,
+        "n_init": 50,
+        "n_rejected": 0,
+        "target_position_last": [
+          -0.031,
+          -0.095,
+          0.929
+        ],
+        "visible_points_first": {
+          "agentview": 400,
+          "robot0_eye_in_hand": 398
+        }
+      }
+    },
+    {
+      "name": "fl_b1_next",
+      "language": "pick up the black bowl next to the plate and place it in the tray",
+      "bddl_file": "fl_b1_next.bddl",
+      "init_states_file": "fl_b1_next.pruned_init",
+      "base": "vla3dsg_spatial_rel2/base.bddl",
+      "regions": [
+        "plate_region=-0.025,0.085,-0.015,0.095",
+        "stove_region=-0.195,-0.105,-0.185,-0.095"
+      ],
+      "official_init": false,
+      "goal_object": "akita_black_bowl_1",
+      "removed_objects": [],
+      "added_objects": [],
+      "min_distance": 0.1,
+      "allowed_on": {
+        "akita_black_bowl_1": "flat_stove_1",
+        "akita_black_bowl_2": "plate_1"
+      },
+      "max_settle_move": 0.05,
+      "visibility": {
+        "target": "akita_black_bowl_1",
+        "occluder": null,
+        "n_init": 50,
+        "n_rejected": 0,
+        "target_position_last": [
+          -0.031,
+          -0.095,
+          0.929
+        ],
+        "visible_points_first": {
+          "agentview": 400,
+          "robot0_eye_in_hand": 398
+        }
+      }
+    },
+    {
+      "name": "fl_b2_on",
+      "language": "pick up the black bowl on the plate and place it in the tray",
+      "bddl_file": "fl_b2_on.bddl",
+      "init_states_file": "fl_b2_on.pruned_init",
+      "base": "vla3dsg_spatial_rel2/base.bddl",
+      "regions": [
+        "plate_region=-0.025,0.085,-0.015,0.095",
+        "stove_region=-0.195,-0.105,-0.185,-0.095"
+      ],
+      "official_init": false,
+      "goal_object": "akita_black_bowl_2",
+      "removed_objects": [],
+      "added_objects": [],
+      "min_distance": 0.1,
+      "allowed_on": {
+        "akita_black_bowl_1": "flat_stove_1",
+        "akita_black_bowl_2": "plate_1"
+      },
+      "max_settle_move": 0.05,
+      "visibility": {
+        "target": "akita_black_bowl_2",
+        "occluder": null,
+        "n_init": 50,
+        "n_rejected": 0,
+        "target_position_last": [
+          -0.029,
+          0.089,
+          0.906
+        ],
+        "visible_points_first": {
+          "agentview": 399,
+          "robot0_eye_in_hand": 399
+        }
+      }
+    },
+    {
+      "name": "fl_b2_next",
+      "language": "pick up the black bowl next to the stove and place it in the tray",
+      "bddl_file": "fl_b2_next.bddl",
+      "init_states_file": "fl_b2_next.pruned_init",
+      "base": "vla3dsg_spatial_rel2/base.bddl",
+      "regions": [
+        "plate_region=-0.025,0.085,-0.015,0.095",
+        "stove_region=-0.195,-0.105,-0.185,-0.095"
+      ],
+      "official_init": false,
+      "goal_object": "akita_black_bowl_2",
+      "removed_objects": [],
+      "added_objects": [],
+      "min_distance": 0.1,
+      "allowed_on": {
+        "akita_black_bowl_1": "flat_stove_1",
+        "akita_black_bowl_2": "plate_1"
+      },
+      "max_settle_move": 0.05,
+      "visibility": {
+        "target": "akita_black_bowl_2",
+        "occluder": null,
+        "n_init": 50,
+        "n_rejected": 0,
+        "target_position_last": [
+          -0.029,
+          0.089,
+          0.906
+        ],
+        "visible_points_first": {
+          "agentview": 399,
+          "robot0_eye_in_hand": 399
+        }
+      }
+    },
+    {
+      "name": "fr_b1_on",
+      "language": "pick up the black bowl on the stove and place it in the tray",
+      "bddl_file": "fr_b1_on.bddl",
+      "init_states_file": "fr_b1_on.pruned_init",
+      "base": "vla3dsg_spatial_rel2/base.bddl",
+      "regions": [
+        "plate_region=-0.025,-0.095,-0.015,-0.085",
+        "stove_region=-0.195,0.095,-0.185,0.105"
+      ],
+      "official_init": false,
+      "goal_object": "akita_black_bowl_1",
+      "removed_objects": [],
+      "added_objects": [],
+      "min_distance": 0.1,
+      "allowed_on": {
+        "akita_black_bowl_1": "flat_stove_1",
+        "akita_black_bowl_2": "plate_1"
+      },
+      "max_settle_move": 0.05,
+      "visibility": {
+        "target": "akita_black_bowl_1",
+        "occluder": null,
+        "n_init": 50,
+        "n_rejected": 26,
+        "target_position_last": [
+          -0.045,
+          0.099,
+          0.929
+        ],
+        "visible_points_first": {
+          "agentview": 399,
+          "robot0_eye_in_hand": 399
+        }
+      }
+    },
+    {
+      "name": "fr_b1_next",
+      "language": "pick up the black bowl next to the plate and place it in the tray",
+      "bddl_file": "fr_b1_next.bddl",
+      "init_states_file": "fr_b1_next.pruned_init",
+      "base": "vla3dsg_spatial_rel2/base.bddl",
+      "regions": [
+        "plate_region=-0.025,-0.095,-0.015,-0.085",
+        "stove_region=-0.195,0.095,-0.185,0.105"
+      ],
+      "official_init": false,
+      "goal_object": "akita_black_bowl_1",
+      "removed_objects": [],
+      "added_objects": [],
+      "min_distance": 0.1,
+      "allowed_on": {
+        "akita_black_bowl_1": "flat_stove_1",
+        "akita_black_bowl_2": "plate_1"
+      },
+      "max_settle_move": 0.05,
+      "visibility": {
+        "target": "akita_black_bowl_1",
+        "occluder": null,
+        "n_init": 50,
+        "n_rejected": 26,
+        "target_position_last": [
+          -0.045,
+          0.099,
+          0.929
+        ],
+        "visible_points_first": {
+          "agentview": 399,
+          "robot0_eye_in_hand": 399
+        }
+      }
+    },
+    {
+      "name": "fr_b2_on",
+      "language": "pick up the black bowl on the plate and place it in the tray",
+      "bddl_file": "fr_b2_on.bddl",
+      "init_states_file": "fr_b2_on.pruned_init",
+      "base": "vla3dsg_spatial_rel2/base.bddl",
+      "regions": [
+        "plate_region=-0.025,-0.095,-0.015,-0.085",
+        "stove_region=-0.195,0.095,-0.185,0.105"
+      ],
+      "official_init": false,
+      "goal_object": "akita_black_bowl_2",
+      "removed_objects": [],
+      "added_objects": [],
+      "min_distance": 0.1,
+      "allowed_on": {
+        "akita_black_bowl_1": "flat_stove_1",
+        "akita_black_bowl_2": "plate_1"
+      },
+      "max_settle_move": 0.05,
+      "visibility": {
+        "target": "akita_black_bowl_2",
+        "occluder": null,
+        "n_init": 50,
+        "n_rejected": 26,
+        "target_position_last": [
+          -0.026,
+          -0.097,
+          0.906
+        ],
+        "visible_points_first": {
+          "agentview": 401,
+          "robot0_eye_in_hand": 400
+        }
+      }
+    },
+    {
+      "name": "fr_b2_next",
+      "language": "pick up the black bowl next to the stove and place it in the tray",
+      "bddl_file": "fr_b2_next.bddl",
+      "init_states_file": "fr_b2_next.pruned_init",
+      "base": "vla3dsg_spatial_rel2/base.bddl",
+      "regions": [
+        "plate_region=-0.025,-0.095,-0.015,-0.085",
+        "stove_region=-0.195,0.095,-0.185,0.105"
+      ],
+      "official_init": false,
+      "goal_object": "akita_black_bowl_2",
+      "removed_objects": [],
+      "added_objects": [],
+      "min_distance": 0.1,
+      "allowed_on": {
+        "akita_black_bowl_1": "flat_stove_1",
+        "akita_black_bowl_2": "plate_1"
+      },
+      "max_settle_move": 0.05,
+      "visibility": {
+        "target": "akita_black_bowl_2",
+        "occluder": null,
+        "n_init": 50,
+        "n_rejected": 26,
+        "target_position_last": [
+          -0.026,
+          -0.097,
+          0.906
+        ],
+        "visible_points_first": {
+          "agentview": 401,
+          "robot0_eye_in_hand": 400
+        }
+      }
+    },
+    {
+      "name": "bl_b1_on",
+      "language": "pick up the black bowl on the stove and place it in the tray",
+      "bddl_file": "bl_b1_on.bddl",
+      "init_states_file": "bl_b1_on.pruned_init",
+      "base": "vla3dsg_spatial_rel2/base.bddl",
+      "regions": [
+        "plate_region=-0.165,0.085,-0.155,0.095",
+        "stove_region=-0.335,-0.105,-0.325,-0.095"
+      ],
+      "official_init": false,
+      "goal_object": "akita_black_bowl_1",
+      "removed_objects": [],
+      "added_objects": [],
+      "min_distance": 0.1,
+      "allowed_on": {
+        "akita_black_bowl_1": "flat_stove_1",
+        "akita_black_bowl_2": "plate_1"
+      },
+      "max_settle_move": 0.05,
+      "visibility": {
+        "target": "akita_black_bowl_1",
+        "occluder": null,
+        "n_init": 50,
+        "n_rejected": 0,
+        "target_position_last": [
+          -0.171,
+          -0.095,
+          0.929
+        ],
+        "visible_points_first": {
+          "agentview": 401,
+          "robot0_eye_in_hand": 398
+        }
+      }
+    },
+    {
+      "name": "bl_b1_next",
+      "language": "pick up the black bowl next to the plate and place it in the tray",
+      "bddl_file": "bl_b1_next.bddl",
+      "init_states_file": "bl_b1_next.pruned_init",
+      "base": "vla3dsg_spatial_rel2/base.bddl",
+      "regions": [
+        "plate_region=-0.165,0.085,-0.155,0.095",
+        "stove_region=-0.335,-0.105,-0.325,-0.095"
+      ],
+      "official_init": false,
+      "goal_object": "akita_black_bowl_1",
+      "removed_objects": [],
+      "added_objects": [],
+      "min_distance": 0.1,
+      "allowed_on": {
+        "akita_black_bowl_1": "flat_stove_1",
+        "akita_black_bowl_2": "plate_1"
+      },
+      "max_settle_move": 0.05,
+      "visibility": {
+        "target": "akita_black_bowl_1",
+        "occluder": null,
+        "n_init": 50,
+        "n_rejected": 0,
+        "target_position_last": [
+          -0.171,
+          -0.095,
+          0.929
+        ],
+        "visible_points_first": {
+          "agentview": 401,
+          "robot0_eye_in_hand": 398
+        }
+      }
+    },
+    {
+      "name": "bl_b2_on",
+      "language": "pick up the black bowl on the plate and place it in the tray",
+      "bddl_file": "bl_b2_on.bddl",
+      "init_states_file": "bl_b2_on.pruned_init",
+      "base": "vla3dsg_spatial_rel2/base.bddl",
+      "regions": [
+        "plate_region=-0.165,0.085,-0.155,0.095",
+        "stove_region=-0.335,-0.105,-0.325,-0.095"
+      ],
+      "official_init": false,
+      "goal_object": "akita_black_bowl_2",
+      "removed_objects": [],
+      "added_objects": [],
+      "min_distance": 0.1,
+      "allowed_on": {
+        "akita_black_bowl_1": "flat_stove_1",
+        "akita_black_bowl_2": "plate_1"
+      },
+      "max_settle_move": 0.05,
+      "visibility": {
+        "target": "akita_black_bowl_2",
+        "occluder": null,
+        "n_init": 50,
+        "n_rejected": 0,
+        "target_position_last": [
+          -0.169,
+          0.089,
+          0.906
+        ],
+        "visible_points_first": {
+          "agentview": 400,
+          "robot0_eye_in_hand": 398
+        }
+      }
+    },
+    {
+      "name": "bl_b2_next",
+      "language": "pick up the black bowl next to the stove and place it in the tray",
+      "bddl_file": "bl_b2_next.bddl",
+      "init_states_file": "bl_b2_next.pruned_init",
+      "base": "vla3dsg_spatial_rel2/base.bddl",
+      "regions": [
+        "plate_region=-0.165,0.085,-0.155,0.095",
+        "stove_region=-0.335,-0.105,-0.325,-0.095"
+      ],
+      "official_init": false,
+      "goal_object": "akita_black_bowl_2",
+      "removed_objects": [],
+      "added_objects": [],
+      "min_distance": 0.1,
+      "allowed_on": {
+        "akita_black_bowl_1": "flat_stove_1",
+        "akita_black_bowl_2": "plate_1"
+      },
+      "max_settle_move": 0.05,
+      "visibility": {
+        "target": "akita_black_bowl_2",
+        "occluder": null,
+        "n_init": 50,
+        "n_rejected": 0,
+        "target_position_last": [
+          -0.169,
+          0.089,
+          0.906
+        ],
+        "visible_points_first": {
+          "agentview": 400,
+          "robot0_eye_in_hand": 398
+        }
+      }
+    },
+    {
+      "name": "br_b1_on",
+      "language": "pick up the black bowl on the stove and place it in the tray",
+      "bddl_file": "br_b1_on.bddl",
+      "init_states_file": "br_b1_on.pruned_init",
+      "base": "vla3dsg_spatial_rel2/base.bddl",
+      "regions": [
+        "plate_region=-0.165,-0.095,-0.155,-0.085",
+        "stove_region=-0.335,0.095,-0.325,0.105"
+      ],
+      "official_init": false,
+      "goal_object": "akita_black_bowl_1",
+      "removed_objects": [],
+      "added_objects": [],
+      "min_distance": 0.1,
+      "allowed_on": {
+        "akita_black_bowl_1": "flat_stove_1",
+        "akita_black_bowl_2": "plate_1"
+      },
+      "max_settle_move": 0.05,
+      "visibility": {
+        "target": "akita_black_bowl_1",
+        "occluder": null,
+        "n_init": 50,
+        "n_rejected": 0,
+        "target_position_last": [
+          -0.171,
+          0.105,
+          0.929
+        ],
+        "visible_points_first": {
+          "agentview": 400,
+          "robot0_eye_in_hand": 398
+        }
+      }
+    },
+    {
+      "name": "br_b1_next",
+      "language": "pick up the black bowl next to the plate and place it in the tray",
+      "bddl_file": "br_b1_next.bddl",
+      "init_states_file": "br_b1_next.pruned_init",
+      "base": "vla3dsg_spatial_rel2/base.bddl",
+      "regions": [
+        "plate_region=-0.165,-0.095,-0.155,-0.085",
+        "stove_region=-0.335,0.095,-0.325,0.105"
+      ],
+      "official_init": false,
+      "goal_object": "akita_black_bowl_1",
+      "removed_objects": [],
+      "added_objects": [],
+      "min_distance": 0.1,
+      "allowed_on": {
+        "akita_black_bowl_1": "flat_stove_1",
+        "akita_black_bowl_2": "plate_1"
+      },
+      "max_settle_move": 0.05,
+      "visibility": {
+        "target": "akita_black_bowl_1",
+        "occluder": null,
+        "n_init": 50,
+        "n_rejected": 0,
+        "target_position_last": [
+          -0.171,
+          0.105,
+          0.929
+        ],
+        "visible_points_first": {
+          "agentview": 400,
+          "robot0_eye_in_hand": 398
+        }
+      }
+    },
+    {
+      "name": "br_b2_on",
+      "language": "pick up the black bowl on the plate and place it in the tray",
+      "bddl_file": "br_b2_on.bddl",
+      "init_states_file": "br_b2_on.pruned_init",
+      "base": "vla3dsg_spatial_rel2/base.bddl",
+      "regions": [
+        "plate_region=-0.165,-0.095,-0.155,-0.085",
+        "stove_region=-0.335,0.095,-0.325,0.105"
+      ],
+      "official_init": false,
+      "goal_object": "akita_black_bowl_2",
+      "removed_objects": [],
+      "added_objects": [],
+      "min_distance": 0.1,
+      "allowed_on": {
+        "akita_black_bowl_1": "flat_stove_1",
+        "akita_black_bowl_2": "plate_1"
+      },
+      "max_settle_move": 0.05,
+      "visibility": {
+        "target": "akita_black_bowl_2",
+        "occluder": null,
+        "n_init": 50,
+        "n_rejected": 0,
+        "target_position_last": [
+          -0.169,
+          -0.091,
+          0.906
+        ],
+        "visible_points_first": {
+          "agentview": 401,
+          "robot0_eye_in_hand": 398
+        }
+      }
+    },
+    {
+      "name": "br_b2_next",
+      "language": "pick up the black bowl next to the stove and place it in the tray",
+      "bddl_file": "br_b2_next.bddl",
+      "init_states_file": "br_b2_next.pruned_init",
+      "base": "vla3dsg_spatial_rel2/base.bddl",
+      "regions": [
+        "plate_region=-0.165,-0.095,-0.155,-0.085",
+        "stove_region=-0.335,0.095,-0.325,0.105"
+      ],
+      "official_init": false,
+      "goal_object": "akita_black_bowl_2",
+      "removed_objects": [],
+      "added_objects": [],
+      "min_distance": 0.1,
+      "allowed_on": {
+        "akita_black_bowl_1": "flat_stove_1",
+        "akita_black_bowl_2": "plate_1"
+      },
+      "max_settle_move": 0.05,
+      "visibility": {
+        "target": "akita_black_bowl_2",
+        "occluder": null,
+        "n_init": 50,
+        "n_rejected": 0,
+        "target_position_last": [
+          -0.169,
+          -0.091,
+          0.906
+        ],
+        "visible_points_first": {
+          "agentview": 401,
+          "robot0_eye_in_hand": 398
+        }
+      }
+    }
+  ]
+}
