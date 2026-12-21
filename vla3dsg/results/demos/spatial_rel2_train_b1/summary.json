@@ -1,0 +1,104 @@
+{
+  "dataset": "vla3dsg/data/spatial_rel2_train_b1",
+  "n_episodes": 200,
+  "n_frames": 21014,
+  "elapsed_s": 1575,
+  "per_task": [
+    {
+      "task_id": 0,
+      "task": "pick up the black bowl on the stove and place it in the tray",
+      "n_episodes": 25,
+      "n_trials": 26,
+      "rejected_placement": 0,
+      "failed": 1,
+      "too_long": 0,
+      "steps_min": 91,
+      "steps_max": 156,
+      "n_frames": 2775
+    },
+    {
+      "task_id": 1,
+      "task": "pick up the black bowl next to the plate and place it in the tray",
+      "n_episodes": 25,
+      "n_trials": 26,
+      "rejected_placement": 0,
+      "failed": 1,
+      "too_long": 0,
+      "steps_min": 91,
+      "steps_max": 156,
+      "n_frames": 2775
+    },
+    {
+      "task_id": 4,
+      "task": "pick up the black bowl on the stove and place it in the tray",
+      "n_episodes": 25,
+      "n_trials": 43,
+      "rejected_placement": 18,
+      "failed": 0,
+      "too_long": 0,
+      "steps_min": 85,
+      "steps_max": 161,
+      "n_frames": 2562
+    },
+    {
+      "task_id": 5,
+      "task": "pick up the black bowl next to the plate and place it in the tray",
+      "n_episodes": 25,
+      "n_trials": 43,
+      "rejected_placement": 18,
+      "failed": 0,
+      "too_long": 0,
+      "steps_min": 85,
+      "steps_max": 161,
+      "n_frames": 2562
+    },
+    {
+      "task_id": 8,
+      "task": "pick up the black bowl on the stove and place it in the tray",
+      "n_episodes": 25,
+      "n_trials": 26,
+      "rejected_placement": 0,
+      "failed": 1,
+      "too_long": 0,
+      "steps_min": 84,
+      "steps_max": 157,
+      "n_frames": 2470
+    },
+    {
+      "task_id": 9,
+      "task": "pick up the black bowl next to the plate and place it in the tray",
+      "n_episodes": 25,
+      "n_trials": 26,
+      "rejected_placement": 0,
+      "failed": 1,
+      "too_long": 0,
+      "steps_min": 84,
+      "steps_max": 157,
+      "n_frames": 2470
+    },
+    {
+      "task_id": 12,
+      "task": "pick up the black bowl on the stove and place it in the tray",
+      "n_episodes": 25,
+      "n_trials": 27,
+      "rejected_placement": 0,
+      "failed": 2,
+      "too_long": 0,
+      "steps_min": 91,
+      "steps_max": 161,
+      "n_frames": 2700
+    },
+    {
+      "task_id": 13,
+      "task": "pick up the black bowl next to the plate and place it in the tray",
+      "n_episodes": 25,
+      "n_trials": 27,
+      "rejected_placement": 0,
+      "failed": 2,
+      "too_long": 0,
+      "steps_min": 91,
+      "steps_max": 161,
+      "n_frames": 2700
+    }
+  ]
+}

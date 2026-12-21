@@ -1,0 +1,50 @@
+{
+  "suite": "vla3dsg_spatial_rel2",
+  "task_ids": [
+    13
+  ],
+  "n_episodes_per_task": 20,
+  "prompt_condition": "norel_rel",
+  "prompt_condition_desc": "norel + 元の指示文の関係（on / next to）で、対象が乗っている物体か隣の物体を書いた SG",
+  "annotated_video": true,
+  "video_save": {
+    "first_n": 10,
+    "failures": true
+  },
+  "checkpoint": "outputs/train/s1-l3-spatial-tray_sg/checkpoints/016000/pretrained_model",
+  "norm_tag": "libero",
+  "dtype": "float32",
+  "num_steps_wait": 50,
+  "seed": 1000,
+  "eval_seed": 1000,
+  "git": {
+    "commit": "2eb12c58ac780f422b7f581266a6c49556adeb9d",
+    "upstream_base": "200ee53596d464bd28f6595cdb31be69a2b5e379",
+    "dirty": true
+  },
+  "started_at": "2026-12-14 19:27:21",
+  "lerobot_eval_args": [
+    "--policy.path=outputs/train/s1-l3-spatial-tray_sg/checkpoints/016000/pretrained_model",
+    "--env.discover_packages_path=vla3dsg.envs",
+    "--env.type=libero_vla3dsg",
+    "--env.task=vla3dsg_spatial_rel2",
+    "--env.task_ids=[13]",
+    "--env.num_steps_wait=50",
+    "--env.camera_name_mapping={\"agentview_image\":\"image\",\"robot0_eye_in_hand_image\":\"wrist_image\"}",
+    "--policy.norm_tag=libero",
+    "--policy.inference_action_mode=continuous",
+    "--policy.dtype=float32",
+    "--policy.max_sequence_length=1024",
+    "--policy.normalize_language=false",
+    "--policy.enable_inference_cuda_graph=true",
+    "--policy.device=cuda",
+    "--policy.per_episode_seed=true",
+    "--policy.eval_seed=1000",
+    "--eval.batch_size=1",
+    "--eval.n_episodes=20",
+    "--seed=1000",
+    "--output_dir=/home/common/github/lerobot/vla3dsg/results/s1-l3-spatial-tray/sg/step004000/br_b1_next/norel_rel",
+    "--rename_map={\"observation.images.wrist_image\": \"observation.images.image2\"}"
+  ],
+  "wall_s": 305.3
+}

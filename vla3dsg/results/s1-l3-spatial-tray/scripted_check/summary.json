@@ -1,0 +1,709 @@
+{
+  "suite": "vla3dsg_spatial_rel2",
+  "per_task": [
+    {
+      "task_id": 0,
+      "instruction": "pick up the black bowl on the stove and place it in the tray",
+      "n_success": 5,
+      "n_episodes": 5,
+      "steps_max": 161,
+      "episodes": [
+        {
+          "init_state": 0,
+          "success": true,
+          "lifted_m": 0.132,
+          "steps": 161,
+          "grasp_angle": 78.8
+        },
+        {
+          "init_state": 1,
+          "success": true,
+          "lifted_m": 0.064,
+          "steps": 100,
+          "grasp_angle": 100.6
+        },
+        {
+          "init_state": 2,
+          "success": true,
+          "lifted_m": 0.108,
+          "steps": 129,
+          "grasp_angle": 103.3
+        },
+        {
+          "init_state": 3,
+          "success": true,
+          "lifted_m": 0.111,
+          "steps": 102,
+          "grasp_angle": 75.7
+        },
+        {
+          "init_state": 4,
+          "success": true,
+          "lifted_m": 0.082,
+          "steps": 97,
+          "grasp_angle": 75.6
+        }
+      ]
+    },
+    {
+      "task_id": 1,
+      "instruction": "pick up the black bowl next to the plate and place it in the tray",
+      "n_success": 5,
+      "n_episodes": 5,
+      "steps_max": 161,
+      "episodes": [
+        {
+          "init_state": 0,
+          "success": true,
+          "lifted_m": 0.132,
+          "steps": 161,
+          "grasp_angle": 78.8
+        },
+        {
+          "init_state": 1,
+          "success": true,
+          "lifted_m": 0.064,
+          "steps": 100,
+          "grasp_angle": 100.6
+        },
+        {
+          "init_state": 2,
+          "success": true,
+          "lifted_m": 0.108,
+          "steps": 129,
+          "grasp_angle": 103.3
+        },
+        {
+          "init_state": 3,
+          "success": true,
+          "lifted_m": 0.111,
+          "steps": 102,
+          "grasp_angle": 75.7
+        },
+        {
+          "init_state": 4,
+          "success": true,
+          "lifted_m": 0.082,
+          "steps": 97,
+          "grasp_angle": 75.6
+        }
+      ]
+    },
+    {
+      "task_id": 2,
+      "instruction": "pick up the black bowl on the plate and place it in the tray",
+      "n_success": 5,
+      "n_episodes": 5,
+      "steps_max": 113,
+      "episodes": [
+        {
+          "init_state": 0,
+          "success": true,
+          "lifted_m": 0.129,
+          "steps": 98,
+          "grasp_angle": 78.8
+        },
+        {
+          "init_state": 1,
+          "success": true,
+          "lifted_m": 0.06,
+          "steps": 85,
+          "grasp_angle": 100.6
+        },
+        {
+          "init_state": 2,
+          "success": true,
+          "lifted_m": 0.102,
+          "steps": 95,
+          "grasp_angle": 103.3
+        },
+        {
+          "init_state": 3,
+          "success": true,
+          "lifted_m": 0.102,
+          "steps": 113,
+          "grasp_angle": 75.7
+        },
+        {
+          "init_state": 4,
+          "success": true,
+          "lifted_m": 0.085,
+          "steps": 88,
+          "grasp_angle": 75.6
+        }
+      ]
+    },
+    {
+      "task_id": 3,
+      "instruction": "pick up the black bowl next to the stove and place it in the tray",
+      "n_success": 5,
+      "n_episodes": 5,
+      "steps_max": 113,
+      "episodes": [
+        {
+          "init_state": 0,
+          "success": true,
+          "lifted_m": 0.129,
+          "steps": 98,
+          "grasp_angle": 78.8
+        },
+        {
+          "init_state": 1,
+          "success": true,
+          "lifted_m": 0.06,
+          "steps": 85,
+          "grasp_angle": 100.6
+        },
+        {
+          "init_state": 2,
+          "success": true,
+          "lifted_m": 0.102,
+          "steps": 95,
+          "grasp_angle": 103.3
+        },
+        {
+          "init_state": 3,
+          "success": true,
+          "lifted_m": 0.102,
+          "steps": 113,
+          "grasp_angle": 75.7
+        },
+        {
+          "init_state": 4,
+          "success": true,
+          "lifted_m": 0.085,
+          "steps": 88,
+          "grasp_angle": 75.6
+        }
+      ]
+    },
+    {
+      "task_id": 4,
+      "instruction": "pick up the black bowl on the stove and place it in the tray",
+      "n_success": 5,
+      "n_episodes": 5,
+      "steps_max": 148,
+      "episodes": [
+        {
+          "init_state": 0,
+          "success": true,
+          "lifted_m": 0.126,
+          "steps": 148,
+          "grasp_angle": 78.8
+        },
+        {
+          "init_state": 1,
+          "success": true,
+          "lifted_m": 0.065,
+          "steps": 89,
+          "grasp_angle": 100.6
+        },
+        {
+          "init_state": 2,
+          "success": true,
+          "lifted_m": 0.076,
+          "steps": 95,
+          "grasp_angle": 103.3
+        },
+        {
+          "init_state": 3,
+          "success": true,
+          "lifted_m": 0.112,
+          "steps": 94,
+          "grasp_angle": 75.7
+        },
+        {
+          "init_state": 4,
+          "success": true,
+          "lifted_m": 0.078,
+          "steps": 88,
+          "grasp_angle": 75.6
+        }
+      ]
+    },
+    {
+      "task_id": 5,
+      "instruction": "pick up the black bowl next to the plate and place it in the tray",
+      "n_success": 5,
+      "n_episodes": 5,
+      "steps_max": 148,
+      "episodes": [
+        {
+          "init_state": 0,
+          "success": true,
+          "lifted_m": 0.126,
+          "steps": 148,
+          "grasp_angle": 78.8
+        },
+        {
+          "init_state": 1,
+          "success": true,
+          "lifted_m": 0.065,
+          "steps": 89,
+          "grasp_angle": 100.6
+        },
+        {
+          "init_state": 2,
+          "success": true,
+          "lifted_m": 0.076,
+          "steps": 95,
+          "grasp_angle": 103.3
+        },
+        {
+          "init_state": 3,
+          "success": true,
+          "lifted_m": 0.112,
+          "steps": 94,
+          "grasp_angle": 75.7
+        },
+        {
+          "init_state": 4,
+          "success": true,
+          "lifted_m": 0.078,
+          "steps": 88,
+          "grasp_angle": 75.6
+        }
+      ]
+    },
+    {
+      "task_id": 6,
+      "instruction": "pick up the black bowl on the plate and place it in the tray",
+      "n_success": 5,
+      "n_episodes": 5,
+      "steps_max": 160,
+      "episodes": [
+        {
+          "init_state": 0,
+          "success": true,
+          "lifted_m": 0.123,
+          "steps": 160,
+          "grasp_angle": 78.8
+        },
+        {
+          "init_state": 1,
+          "success": true,
+          "lifted_m": 0.048,
+          "steps": 96,
+          "grasp_angle": 100.6
+        },
+        {
+          "init_state": 2,
+          "success": true,
+          "lifted_m": 0.096,
+          "steps": 105,
+          "grasp_angle": 103.3
+        },
+        {
+          "init_state": 3,
+          "success": true,
+          "lifted_m": 0.103,
+          "steps": 103,
+          "grasp_angle": 75.7
+        },
+        {
+          "init_state": 4,
+          "success": true,
+          "lifted_m": 0.086,
+          "steps": 96,
+          "grasp_angle": 75.6
+        }
+      ]
+    },
+    {
+      "task_id": 7,
+      "instruction": "pick up the black bowl next to the stove and place it in the tray",
+      "n_success": 5,
+      "n_episodes": 5,
+      "steps_max": 160,
+      "episodes": [
+        {
+          "init_state": 0,
+          "success": true,
+          "lifted_m": 0.123,
+          "steps": 160,
+          "grasp_angle": 78.8
+        },
+        {
+          "init_state": 1,
+          "success": true,
+          "lifted_m": 0.048,
+          "steps": 96,
+          "grasp_angle": 100.6
+        },
+        {
+          "init_state": 2,
+          "success": true,
+          "lifted_m": 0.102,
+          "steps": 106,
+          "grasp_angle": 103.3
+        },
+        {
+          "init_state": 3,
+          "success": true,
+          "lifted_m": 0.103,
+          "steps": 103,
+          "grasp_angle": 75.7
+        },
+        {
+          "init_state": 4,
+          "success": true,
+          "lifted_m": 0.086,
+          "steps": 96,
+          "grasp_angle": 75.6
+        }
+      ]
+    },
+    {
+      "task_id": 8,
+      "instruction": "pick up the black bowl on the stove and place it in the tray",
+      "n_success": 5,
+      "n_episodes": 5,
+      "steps_max": 146,
+      "episodes": [
+        {
+          "init_state": 0,
+          "success": true,
+          "lifted_m": 0.137,
+          "steps": 146,
+          "grasp_angle": 78.8
+        },
+        {
+          "init_state": 1,
+          "success": true,
+          "lifted_m": 0.058,
+          "steps": 88,
+          "grasp_angle": 100.6
+        },
+        {
+          "init_state": 2,
+          "success": true,
+          "lifted_m": 0.093,
+          "steps": 94,
+          "grasp_angle": 103.3
+        },
+        {
+          "init_state": 3,
+          "success": true,
+          "lifted_m": 0.116,
+          "steps": 95,
+          "grasp_angle": 75.7
+        },
+        {
+          "init_state": 4,
+          "success": true,
+          "lifted_m": 0.076,
+          "steps": 91,
+          "grasp_angle": 75.6
+        }
+      ]
+    },
+    {
+      "task_id": 9,
+      "instruction": "pick up the black bowl next to the plate and place it in the tray",
+      "n_success": 5,
+      "n_episodes": 5,
+      "steps_max": 146,
+      "episodes": [
+        {
+          "init_state": 0,
+          "success": true,
+          "lifted_m": 0.137,
+          "steps": 146,
+          "grasp_angle": 78.8
+        },
+        {
+          "init_state": 1,
+          "success": true,
+          "lifted_m": 0.058,
+          "steps": 88,
+          "grasp_angle": 100.6
+        },
+        {
+          "init_state": 2,
+          "success": true,
+          "lifted_m": 0.093,
+          "steps": 94,
+          "grasp_angle": 103.3
+        },
+        {
+          "init_state": 3,
+          "success": true,
+          "lifted_m": 0.116,
+          "steps": 95,
+          "grasp_angle": 75.7
+        },
+        {
+          "init_state": 4,
+          "success": true,
+          "lifted_m": 0.076,
+          "steps": 91,
+          "grasp_angle": 75.6
+        }
+      ]
+    },
+    {
+      "task_id": 10,
+      "instruction": "pick up the black bowl on the plate and place it in the tray",
+      "n_success": 5,
+      "n_episodes": 5,
+      "steps_max": 102,
+      "episodes": [
+        {
+          "init_state": 0,
+          "success": true,
+          "lifted_m": 0.126,
+          "steps": 102,
+          "grasp_angle": 78.8
+        },
+        {
+          "init_state": 1,
+          "success": true,
+          "lifted_m": 0.056,
+          "steps": 84,
+          "grasp_angle": 100.6
+        },
+        {
+          "init_state": 2,
+          "success": true,
+          "lifted_m": 0.102,
+          "steps": 98,
+          "grasp_angle": 103.3
+        },
+        {
+          "init_state": 3,
+          "success": true,
+          "lifted_m": 0.101,
+          "steps": 94,
+          "grasp_angle": 75.7
+        },
+        {
+          "init_state": 4,
+          "success": true,
+          "lifted_m": 0.069,
+          "steps": 87,
+          "grasp_angle": 75.6
+        }
+      ]
+    },
+    {
+      "task_id": 11,
+      "instruction": "pick up the black bowl next to the stove and place it in the tray",
+      "n_success": 5,
+      "n_episodes": 5,
+      "steps_max": 102,
+      "episodes": [
+        {
+          "init_state": 0,
+          "success": true,
+          "lifted_m": 0.126,
+          "steps": 102,
+          "grasp_angle": 78.8
+        },
+        {
+          "init_state": 1,
+          "success": true,
+          "lifted_m": 0.056,
+          "steps": 84,
+          "grasp_angle": 100.6
+        },
+        {
+          "init_state": 2,
+          "success": true,
+          "lifted_m": 0.102,
+          "steps": 98,
+          "grasp_angle": 103.3
+        },
+        {
+          "init_state": 3,
+          "success": true,
+          "lifted_m": 0.101,
+          "steps": 94,
+          "grasp_angle": 75.7
+        },
+        {
+          "init_state": 4,
+          "success": true,
+          "lifted_m": 0.069,
+          "steps": 87,
+          "grasp_angle": 75.6
+        }
+      ]
+    },
+    {
+      "task_id": 12,
+      "instruction": "pick up the black bowl on the stove and place it in the tray",
+      "n_success": 5,
+      "n_episodes": 5,
+      "steps_max": 176,
+      "episodes": [
+        {
+          "init_state": 0,
+          "success": true,
+          "lifted_m": 0.132,
+          "steps": 147,
+          "grasp_angle": 78.8
+        },
+        {
+          "init_state": 1,
+          "success": true,
+          "lifted_m": 0.065,
+          "steps": 93,
+          "grasp_angle": 100.6
+        },
+        {
+          "init_state": 2,
+          "success": true,
+          "lifted_m": 0.09,
+          "steps": 176,
+          "grasp_angle": 103.3
+        },
+        {
+          "init_state": 3,
+          "success": true,
+          "lifted_m": 0.111,
+          "steps": 97,
+          "grasp_angle": 75.7
+        },
+        {
+          "init_state": 4,
+          "success": true,
+          "lifted_m": 0.073,
+          "steps": 91,
+          "grasp_angle": 75.6
+        }
+      ]
+    },
+    {
+      "task_id": 13,
+      "instruction": "pick up the black bowl next to the plate and place it in the tray",
+      "n_success": 5,
+      "n_episodes": 5,
+      "steps_max": 176,
+      "episodes": [
+        {
+          "init_state": 0,
+          "success": true,
+          "lifted_m": 0.132,
+          "steps": 147,
+          "grasp_angle": 78.8
+        },
+        {
+          "init_state": 1,
+          "success": true,
+          "lifted_m": 0.065,
+          "steps": 93,
+          "grasp_angle": 100.6
+        },
+        {
+          "init_state": 2,
+          "success": true,
+          "lifted_m": 0.09,
+          "steps": 176,
+          "grasp_angle": 103.3
+        },
+        {
+          "init_state": 3,
+          "success": true,
+          "lifted_m": 0.111,
+          "steps": 97,
+          "grasp_angle": 75.7
+        },
+        {
+          "init_state": 4,
+          "success": true,
+          "lifted_m": 0.073,
+          "steps": 91,
+          "grasp_angle": 75.6
+        }
+      ]
+    },
+    {
+      "task_id": 14,
+      "instruction": "pick up the black bowl on the plate and place it in the tray",
+      "n_success": 5,
+      "n_episodes": 5,
+      "steps_max": 98,
+      "episodes": [
+        {
+          "init_state": 0,
+          "success": true,
+          "lifted_m": 0.121,
+          "steps": 98,
+          "grasp_angle": 78.8
+        },
+        {
+          "init_state": 1,
+          "success": true,
+          "lifted_m": 0.047,
+          "steps": 83,
+          "grasp_angle": 100.6
+        },
+        {
+          "init_state": 2,
+          "success": true,
+          "lifted_m": 0.096,
+          "steps": 93,
+          "grasp_angle": 103.3
+        },
+        {
+          "init_state": 3,
+          "success": true,
+          "lifted_m": 0.108,
+          "steps": 93,
+          "grasp_angle": 75.7
+        },
+        {
+          "init_state": 4,
+          "success": true,
+          "lifted_m": 0.056,
+          "steps": 88,
+          "grasp_angle": 75.6
+        }
+      ]
+    },
+    {
+      "task_id": 15,
+      "instruction": "pick up the black bowl next to the stove and place it in the tray",
+      "n_success": 5,
+      "n_episodes": 5,
+      "steps_max": 98,
+      "episodes": [
+        {
+          "init_state": 0,
+          "success": true,
+          "lifted_m": 0.121,
+          "steps": 98,
+          "grasp_angle": 78.8
+        },
+        {
+          "init_state": 1,
+          "success": true,
+          "lifted_m": 0.047,
+          "steps": 83,
+          "grasp_angle": 100.6
+        },
+        {
+          "init_state": 2,
+          "success": true,
+          "lifted_m": 0.099,
+          "steps": 92,
+          "grasp_angle": 103.3
+        },
+        {
+          "init_state": 3,
+          "success": true,
+          "lifted_m": 0.108,
+          "steps": 93,
+          "grasp_angle": 75.7
+        },
+        {
+          "init_state": 4,
+          "success": true,
+          "lifted_m": 0.056,
+          "steps": 88,
+          "grasp_angle": 75.6
+        }
+      ]
+    }
+  ]
+}

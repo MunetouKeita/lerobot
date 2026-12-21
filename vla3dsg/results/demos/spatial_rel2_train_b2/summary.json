@@ -1,0 +1,56 @@
+{
+  "dataset": "vla3dsg/data/spatial_rel2_train_b2",
+  "n_episodes": 200,
+  "n_frames": 19426,
+  "elapsed_s": 1494,
+  "per_task": [
+    {
+      "task_id": 2,
+      "task": "pick up the black bowl on the plate and place it in the tray",
+      "n_episodes": 50,
+      "n_trials": 50,
+      "rejected_placement": 0,
+      "failed": 0,
+      "too_long": 0,
+      "steps_min": 80,
+      "steps_max": 129,
+      "n_frames": 4664
+    },
+    {
+      "task_id": 6,
+      "task": "pick up the black bowl on the plate and place it in the tray",
+      "n_episodes": 50,
+      "n_trials": 86,
+      "rejected_placement": 36,
+      "failed": 0,
+      "too_long": 0,
+      "steps_min": 95,
+      "steps_max": 163,
+      "n_frames": 5295
+    },
+    {
+      "task_id": 10,
+      "task": "pick up the black bowl on the plate and place it in the tray",
+      "n_episodes": 50,
+      "n_trials": 50,
+      "rejected_placement": 0,
+      "failed": 0,
+      "too_long": 0,
+      "steps_min": 82,
+      "steps_max": 148,
+      "n_frames": 4786
+    },
+    {
+      "task_id": 14,
+      "task": "pick up the black bowl on the plate and place it in the tray",
+      "n_episodes": 50,
+      "n_trials": 52,
+      "rejected_placement": 0,
+      "failed": 2,
+      "too_long": 0,
+      "steps_min": 83,
+      "steps_max": 160,
+      "n_frames": 4681
+    }
+  ]
+}
