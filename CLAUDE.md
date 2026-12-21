@@ -43,7 +43,7 @@ LeRobot 公式の `AGENTS.md`（upstream の `CLAUDE.md` のリンク先）の�
 | `vla3dsg/custom_tasks/<スイート>/` | 自作タスク（BDDL・初期状態 `.pruned_init`・`tasks.json`・確認用の画像 `previews/overview.png`）。`--suite <スイート>` で評価できる |
 | `vla3dsg/scripted_demo/` | スクリプト制御（`scripted.py`: シミュレータの正解の位置を使った pick-and-place） |
 | `vla3dsg/visualization/` | ロールアウトの動画（`rollout_video.py`: agentview と手首カメラ、各タスク先頭 10 本＋失敗）、自作スイートの 6 視点の画像（`scene_overview.py`） |
-| `vla3dsg/scripts/` | `run_eval.py`: 評価と結果の保存、`make_custom_task.py`: 自作タスクの作成、`generate_demos.py`: デモの自動生成（`--check` でできるかの確認、`--report` で公式デモと比較）、`make_sg_dataset.py`: デモのデータセットの指示文に SG を加えたデータセットを作る、`extract_official_demos.py`: 公式デモから 1 タスクを取り出したデータセットを作る（自作のデモと結合して使う）、`summarize_results.py`: 条件の比較表、`show_conditions.py`: 評価前の確認資料、`make_demo_video.py`: テロップ付きデモ動画、`make_comparison_video.py`: ゼミ用の比較動画（並べ方は JSON）、`measure_inference.py`: 推論時間と GPU メモリ |
+| `vla3dsg/scripts/` | `run_eval.py`: 評価と結果の保存、`make_custom_task.py`: 自作タスクの作成、`generate_demos.py`: デモの自動生成（`--check` でできるかの確認、`--report` で公式デモと比較）、`make_sg_dataset.py`: デモのデータセットの指示文に SG を加えたデータセットを作る、`extract_official_demos.py`: 公式デモから 1 タスクを取り出したデータセットを作る（自作のデモと結合して使う）、`summarize_results.py`: 条件の比較表、`show_conditions.py`: 評価前の確認資料、`make_demo_video.py`: テロップ付きデモ動画、`make_comparison_video.py`: ゼミ用の比較動画（並べ方は JSON）、`measure_inference.py`: 推論時間と GPU メモリ、`sync_gdrive.sh`: Google ドライブへの写し |
 | `vla3dsg/tests/test_<対象>.py` | モジュール単位のテスト（`test_envs.py`・`test_scene_graph.py`・`test_rollout_video.py`） |
 | `vla3dsg/results/<実験名>/` | 1 実験分の結果。実験名は `s<段階>-l<レベル>-<環境>`（例: `s1-l1-spatial`、`s2-l1-kitchen4`）、段階 0 は `s0-<環境>`、準備は `prep-<内容>`（段階とレベルは `progress_management.md` の「研究の組み立て」）。中は `README.md`・`run.sh`・`status.log`・`logs/`・`<モデル>/step<更新回数>/<タスク>/<条件>/`。`README.md`・`summary.json`・`conditions.json`・`eval_info.json` は git 管理、`videos/` とログは管理外。データの生成の記録は `results/demos/<データ名>/`、ゼミ報告は `results/seminar/<日付>/`（比較動画も git 管理） |
 | `vla3dsg/data/<名前>/` | 生成したデータセット（git 管理外）。生成の記録は `vla3dsg/results/demos/<名前>/` |
@@ -127,6 +127,19 @@ pre-commit run --all-files                          # Lint・フォーマット�
   - `run_eval.py` はこの指定を自動で行う。`lerobot-eval` を直接使う場合は、リポジトリのルートで `PYTHONPATH=. uv run lerobot-eval --env.discover_packages_path=vla3dsg.envs --env.type=libero_vla3dsg ...`
 - 評価では MolmoAct2 の指示文の正規化を切り（`--policy.normalize_language=false`）、元の指示文だけを `prompting/prompt_condition.py` で正規化する。SG のテキスト（JSON の括弧など）を壊さないため。系列長の上限も `--policy.max_sequence_length=1024` に広げる（`settings.molmoact2_eval_args` で自動）
 - LeRobot の import は絶対 import（`from lerobot.module import X`）を使う
+
+## Google ドライブへの写し（Windows の PC との共有）
+
+- 進捗報告のスライドは、別の Windows の PC（別のエージェント）で作る。この PC では、報告する内容の概要を `vla3dsg/results/seminar/<日付>/` にまとめるだけにする
+- Windows の PC が研究の全体（方針・コード・実験の結果）を読めるように、このリポジトリを Google ドライブの `研究/VLA-3DSG/lerobot/` に一方向で写す（`bash vla3dsg/scripts/sync_gdrive.sh`。rclone のリモート `gdrive:`）
+  - 正本はこの PC のリポジトリ。ドライブ側は読むだけで、写すたびにこのリポジトリと同じ内容に上書きされる
+  - 写すもの: LeRobot の本体と `vla3dsg/`（コード・custom_tasks・docs・results の動画まで）。写さないもの: `.git`・`.venv`・`outputs/`（チェックポイント）・`vla3dsg/data/`・`vla3dsg/tmp/`・`logs/`・`.env` など（除くものはスクリプトの中）
+  - 写した日時・git のコミット・未コミットのファイルを `SYNC_INFO.txt` に書いて一緒に置く
+- 記録を更新する作業の区切り（進捗管理・実験の README・ゼミ報告を書いたとき）に写す
+- 先行研究の調査は Windows の PC だけで行う（この PC では行わない）。必要な情報は Windows の調査を読んで使う
+- Windows の PC で行った調査などは、Windows の PC が正本を持ち、ドライブの `研究/VLA-3DSG/windows/` に一方向で写す（Windows が書き、この PC は読むだけ。互いに相手の写しには書かない）
+  - 作業を始めるときと、実験を計画するときに、`rclone lsl gdrive:研究/VLA-3DSG/windows` で新しいものを確かめて読む
+  - 調査の全文はリポジトリに写さない。調査をもとに決めたことだけを、根拠のパス（例: `windows/<フォルダ>/README.md`）とともに進捗管理や実験の README に書く
 
 ## 共通の方針
 
