@@ -26,10 +26,10 @@ settings.apply_runtime_env()
 
 import pandas as pd  # noqa: E402
 
-from vla3dsg.scripted_demo.scripted import settle  # noqa: E402
-from vla3dsg.envs.custom_task_builder import sample_init_state  # noqa: E402
-from vla3dsg.prompting.prompt_condition import compose_prompt, count_tokens  # noqa: E402
-from vla3dsg.scene_graph.builder import build_scene_graph  # noqa: E402
+from vla3dsg.modules.scripted_demo.scripted import settle  # noqa: E402
+from vla3dsg.modules.envs.custom_task_builder import sample_init_state  # noqa: E402
+from vla3dsg.modules.prompting.prompt_condition import compose_prompt, count_tokens  # noqa: E402
+from vla3dsg.modules.scene_graph.builder import build_scene_graph  # noqa: E402
 from vla3dsg.scripts.generate_demos import make_env, write_json  # noqa: E402
 from vla3dsg.scripts.run_eval import git_info  # noqa: E402
 

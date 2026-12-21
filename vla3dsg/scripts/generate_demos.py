@@ -1,4 +1,4 @@
-"""自作タスクのデモを、スクリプト制御（vla3dsg/scripted_demo/scripted.py）で自動生成し、LeRobot 形式のデータセットに保存する。
+"""自作タスクのデモを、スクリプト制御（vla3dsg/modules/scripted_demo/scripted.py）で自動生成し、LeRobot 形式のデータセットに保存する。
 
 1. 評価の初期状態とは別のシード（settings.DEMO_SEED_START から。既存のデモに足すときは --seed-start で重ならない値）で
    配置をサンプリングし、問題のない配置だけ使う
@@ -47,9 +47,9 @@ from libero.libero.envs import OffScreenRenderEnv  # noqa: E402
 from lerobot.datasets.lerobot_dataset import LeRobotDataset  # noqa: E402
 from lerobot.processor.env_processor import LiberoProcessorStep  # noqa: E402
 
-from vla3dsg.envs.custom_task_builder import make_env as create_env, sample_init_state, too_close  # noqa: E402
-from vla3dsg.scripted_demo.scripted import body_pos, pick_and_place, rim_grasp, settle  # noqa: E402
-from vla3dsg.scene_graph.builder import build_scene_graph  # noqa: E402
+from vla3dsg.modules.envs.custom_task_builder import make_env as create_env, sample_init_state, too_close  # noqa: E402
+from vla3dsg.modules.scripted_demo.scripted import body_pos, pick_and_place, rim_grasp, settle  # noqa: E402
+from vla3dsg.modules.scene_graph.builder import build_scene_graph  # noqa: E402
 from vla3dsg.scripts.run_eval import git_info  # noqa: E402
 
 IMAGE_KEYS = {"agentview_image": "observation.images.image", "robot0_eye_in_hand_image": "observation.images.image2"}

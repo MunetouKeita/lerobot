@@ -17,7 +17,7 @@ from PIL import Image  # noqa: E402
 from lerobot.envs.configs import LiberoEnv as LiberoEnvConfig  # noqa: E402
 from lerobot.envs.libero import get_libero_dummy_action  # noqa: E402
 
-from vla3dsg.visualization import rollout_video  # noqa: E402
+from vla3dsg.modules.visualization import rollout_video  # noqa: E402
 
 SUITE = "libero_goal"
 TASK_ID = 0

@@ -22,9 +22,9 @@ from libero.libero.envs import OffScreenRenderEnv  # noqa: E402
 from PIL import Image, ImageDraw, ImageFont  # noqa: E402
 from robosuite.utils.camera_utils import get_camera_transform_matrix, project_points_from_world_to_camera  # noqa: E402
 
-from vla3dsg.scripted_demo.scripted import body_pos, settle  # noqa: E402
-from vla3dsg.prompting.prompt_condition import compose_prompt  # noqa: E402
-from vla3dsg.scene_graph.builder import build_scene_graph  # noqa: E402
+from vla3dsg.modules.scripted_demo.scripted import body_pos, settle  # noqa: E402
+from vla3dsg.modules.prompting.prompt_condition import compose_prompt  # noqa: E402
+from vla3dsg.modules.scene_graph.builder import build_scene_graph  # noqa: E402
 
 CAMERAS = ["agentview", "birdview"]
 SIZE = 360

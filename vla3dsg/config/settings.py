@@ -304,7 +304,7 @@ MOLMOACT2_DTYPE = "float32"  # ドキュメントの元チェックポイント�
 def molmoact2_eval_args(suite: str, task_ids: list[int], n_episodes: int, output_dir: Path) -> list[str]:
     """lerobot-eval の共通引数（環境タイプ libero_vla3dsg、シード固定）。"""
     return [
-        "--env.discover_packages_path=vla3dsg.envs",
+        "--env.discover_packages_path=vla3dsg.modules.envs",
         "--env.type=libero_vla3dsg",
         f"--env.task={suite}",
         f"--env.task_ids={task_ids}",

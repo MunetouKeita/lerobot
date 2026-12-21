@@ -28,9 +28,9 @@ from lerobot.configs.parser import load_plugin  # noqa: E402
 from lerobot.envs.configs import EnvConfig, LiberoEnv  # noqa: E402
 from lerobot.envs.libero import get_libero_dummy_action  # noqa: E402
 
-from vla3dsg.envs.libero_vla3dsg import make_env, parse_config  # noqa: E402
-from vla3dsg.scene_graph import textify  # noqa: E402
-from vla3dsg.scene_graph.builder import build_scene_graph  # noqa: E402
+from vla3dsg.modules.envs.libero_vla3dsg import make_env, parse_config  # noqa: E402
+from vla3dsg.modules.scene_graph import textify  # noqa: E402
+from vla3dsg.modules.scene_graph.builder import build_scene_graph  # noqa: E402
 
 N_STEPS = 20
 OUT_DIR = settings.TMP_DIR / "test_envs"
@@ -131,7 +131,7 @@ def main() -> None:
     parser.add_argument("--custom-suite", default="vla3dsg_goal")
     args = parser.parse_args()
 
-    load_plugin("vla3dsg.envs")
+    load_plugin("vla3dsg.modules.envs")
     check_rendering(args.suite, args.task_id)
     check_env_type(args.suite, args.task_id)
     check_custom_suite(args.custom_suite)

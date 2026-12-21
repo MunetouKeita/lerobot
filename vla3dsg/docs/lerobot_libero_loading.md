@@ -37,7 +37,7 @@ LIBERO 本体のファイル（site-packages）は変更せず、`vla3dsg/` 側�
 1. `libero.libero.benchmark.Benchmark` を継承したクラスを作り、`tasks` に `Task(...)` を並べる
 2. `Task.problem_folder` に、BDDL と初期状態ファイルを置いた **絶対パス** を指定する
    - `os.path.join(root, "/abs/dir", file)` と `Path(root) / "/abs/dir"` は、どちらも絶対パス側が優先されるため、LIBERO のパスの外のファイルを読める
-3. `register_benchmark` で登録する。登録は `create_envs` より前に必要なので、`lerobot-eval` が読み込むプラグイン（`vla3dsg/envs/`）の import 時に行う
+3. `register_benchmark` で登録する。登録は `create_envs` より前に必要なので、`lerobot-eval` が読み込むプラグイン（`vla3dsg/modules/envs/`）の import 時に行う
 4. 最大ステップ数は未登録の名前だと 500 になるため、`--env.episode_length` で指定する（元のスイートの値: spatial・object 280、goal 300、libero_10 520）
 
 確認したコード（scratch で実行、2026-10-13）:
@@ -66,6 +66,6 @@ register_benchmark(VLA3DSG_TEST)
 
 1. 既存の BDDL を元に、物体の配置範囲（`:regions`）や物体の構成を変えた BDDL を `vla3dsg/` 側に置く
 2. 初期状態ファイルを生成する（`docs/libero_task_definition.md` の 4 節）。物体が倒れた・重なった配置を除く
-3. `vla3dsg/envs/` でスイートとして登録する
+3. `vla3dsg/modules/envs/` でスイートとして登録する
 4. 初期画像（agentview・手首）を保存し、対象物体が隠れているかを目視で確認する
 5. `run_eval.py --suite <自作スイート名>` で評価する（`episode_length` の指定を `run_eval.py`・`settings.py` に追加する）

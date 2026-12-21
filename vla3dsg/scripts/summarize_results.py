@@ -20,7 +20,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from vla3dsg.config import settings  # noqa: E402
-from vla3dsg.prompting.prompt_condition import count_tokens  # noqa: E402
+from vla3dsg.modules.prompting.prompt_condition import count_tokens  # noqa: E402
 
 SUPPORT_RELATIONS = ("on", "in")
 

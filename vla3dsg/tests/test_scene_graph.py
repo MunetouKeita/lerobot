@@ -22,11 +22,11 @@ from PIL import Image  # noqa: E402
 
 from lerobot.configs.parser import load_plugin  # noqa: E402
 
-from vla3dsg.envs.libero_vla3dsg import make_env  # noqa: E402
-from vla3dsg.prompting import prompt_condition  # noqa: E402
-from vla3dsg.scene_graph import textify  # noqa: E402
-from vla3dsg.scene_graph.builder import build_scene_graph  # noqa: E402
-from vla3dsg.scene_graph.relevant import build_relevant_scene_graph, build_wrong_scene_graph  # noqa: E402
+from vla3dsg.modules.envs.libero_vla3dsg import make_env  # noqa: E402
+from vla3dsg.modules.prompting import prompt_condition  # noqa: E402
+from vla3dsg.modules.scene_graph import textify  # noqa: E402
+from vla3dsg.modules.scene_graph.builder import build_scene_graph  # noqa: E402
+from vla3dsg.modules.scene_graph.relevant import build_relevant_scene_graph, build_wrong_scene_graph  # noqa: E402
 
 
 def main() -> None:
@@ -35,7 +35,7 @@ def main() -> None:
     parser.add_argument("--task-ids", type=int, nargs="*", help="省略するとスイートの全タスク")
     args = parser.parse_args()
 
-    load_plugin("vla3dsg.envs")
+    load_plugin("vla3dsg.modules.envs")
     prompt_condition.install("base_short")
     out_dir = settings.TMP_DIR / "test_scene_graph"
     out_dir.mkdir(parents=True, exist_ok=True)

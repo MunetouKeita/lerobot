@@ -18,9 +18,9 @@ from lerobot.envs.libero import LiberoEnv
 from lerobot.policies.molmoact2.processor_molmoact2 import _normalize_question_text
 
 from vla3dsg.config import settings
-from vla3dsg.scene_graph import textify
-from vla3dsg.scene_graph.builder import build_scene_graph
-from vla3dsg.scene_graph.relevant import (
+from vla3dsg.modules.scene_graph import textify
+from vla3dsg.modules.scene_graph.builder import build_scene_graph
+from vla3dsg.modules.scene_graph.relevant import (
     build_next_to_scene_graph,
     build_relation_scene_graph,
     build_relevant_scene_graph,

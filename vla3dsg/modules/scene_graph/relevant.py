@@ -20,8 +20,8 @@ from typing import Any
 import numpy as np
 
 from vla3dsg.config import settings
-from vla3dsg.envs.custom_task_builder import ray_hits
-from vla3dsg.scene_graph.builder import SceneGraph, _direction, _display_names, _position, _support_relations
+from vla3dsg.modules.envs.custom_task_builder import ray_hits
+from vla3dsg.modules.scene_graph.builder import SceneGraph, _direction, _display_names, _position, _support_relations
 
 Relation = tuple[str, ...]
 

@@ -37,12 +37,12 @@ LeRobot 公式の `AGENTS.md`（upstream の `CLAUDE.md` のリンク先）の�
 |---|---|
 | `src/lerobot/` | LeRobot 本体。原則として変更しない |
 | `vla3dsg/config/` | `settings.py`: 設定値（パス、シード、評価引数 `molmoact2_eval_args`、デモの設定 `DEMO_TASK_SPECS` など）の一元管理。`instructions_ja.py`: 指示文の日本語訳（テロップ用）。`object_names.py`: SG のノード名 |
-| `vla3dsg/scene_graph/` | シミュレータの状態から正解の SG を作る（`builder.py`: 全物体の関係、`relevant.py`: 対象を同じ種類の物体と見分ける最小の関係の短い SG と誤った SG）、テキスト化（`textify.py`） |
-| `vla3dsg/prompting/` | プロンプト条件に従ってエピソードごとに指示文を差し替える（`prompt_condition.py`） |
-| `vla3dsg/envs/` | `lerobot-eval` のプラグインの環境タイプ `libero_vla3dsg`、自作スイートの登録（`custom_suites.py`）、自作タスクを作る処理（`custom_task_builder.py`: 配置範囲の書き換え・配置のサンプリングと除外・見え方の計測） |
+| `vla3dsg/modules/scene_graph/` | シミュレータの状態から正解の SG を作る（`builder.py`: 全物体の関係、`relevant.py`: 対象を同じ種類の物体と見分ける最小の関係の短い SG と誤った SG）、テキスト化（`textify.py`） |
+| `vla3dsg/modules/prompting/` | プロンプト条件に従ってエピソードごとに指示文を差し替える（`prompt_condition.py`） |
+| `vla3dsg/modules/envs/` | `lerobot-eval` のプラグインの環境タイプ `libero_vla3dsg`、自作スイートの登録（`custom_suites.py`）、自作タスクを作る処理（`custom_task_builder.py`: 配置範囲の書き換え・配置のサンプリングと除外・見え方の計測） |
 | `vla3dsg/custom_tasks/<スイート>/` | 自作タスク（BDDL・初期状態 `.pruned_init`・`tasks.json`・確認用の画像 `previews/overview.png`）。`--suite <スイート>` で評価できる |
-| `vla3dsg/scripted_demo/` | スクリプト制御（`scripted.py`: シミュレータの正解の位置を使った pick-and-place） |
-| `vla3dsg/visualization/` | ロールアウトの動画（`rollout_video.py`: agentview と手首カメラ、各タスク先頭 10 本＋失敗）、自作スイートの 6 視点の画像（`scene_overview.py`） |
+| `vla3dsg/modules/scripted_demo/` | スクリプト制御（`scripted.py`: シミュレータの正解の位置を使った pick-and-place） |
+| `vla3dsg/modules/visualization/` | ロールアウトの動画（`rollout_video.py`: agentview と手首カメラ、各タスク先頭 10 本＋失敗）、自作スイートの 6 視点の画像（`scene_overview.py`） |
 | `vla3dsg/scripts/` | `run_eval.py`: 評価と結果の保存、`make_custom_task.py`: 自作タスクの作成、`generate_demos.py`: デモの自動生成（`--check` でできるかの確認、`--report` で公式デモと比較）、`make_sg_dataset.py`: デモのデータセットの指示文に SG を加えたデータセットを作る、`extract_official_demos.py`: 公式デモから 1 タスクを取り出したデータセットを作る（自作のデモと結合して使う）、`summarize_results.py`: 条件の比較表、`show_conditions.py`: 評価前の確認資料、`make_demo_video.py`: テロップ付きデモ動画、`make_comparison_video.py`: ゼミ用の比較動画（並べ方は JSON）、`measure_inference.py`: 推論時間と GPU メモリ、`sync_gdrive.sh`: Google ドライブへの写し |
 | `vla3dsg/tests/test_<対象>.py` | モジュール単位のテスト（`test_envs.py`・`test_scene_graph.py`・`test_rollout_video.py`） |
 | `vla3dsg/results/<実験名>/` | 1 実験分の結果。実験名は `s<段階>-l<レベル>-<環境>`（例: `s1-l1-spatial`、`s2-l1-kitchen4`）、段階 0 は `s0-<環境>`、準備は `prep-<内容>`（段階とレベルは `progress_management.md` の「研究の組み立て」）。中は `README.md`・`run.sh`・`status.log`・`logs/`・`<モデル>/step<更新回数>/<タスク>/<条件>/`。`README.md`・`summary.json`・`conditions.json`・`eval_info.json` は git 管理、`videos/` とログは管理外。データの生成の記録は `results/demos/<データ名>/`、ゼミ報告は `results/seminar/<日付>/`（比較動画も git 管理） |
@@ -124,7 +124,7 @@ pre-commit run --all-files                          # Lint・フォーマット�
 - 評価結果は成功率だけでなく、動画で確認できるように保存する（`run_eval.py --annotated-video`）
 - LIBERO評価では `policy.per_episode_seed=true` と `policy.eval_seed` を使い、シードを固定する
 - LIBERO評価では環境タイプ `libero_vla3dsg` を使う（`num_steps_wait` の既定値が 50。MolmoAct2 の報告値と同じ条件）
-  - `run_eval.py` はこの指定を自動で行う。`lerobot-eval` を直接使う場合は、リポジトリのルートで `PYTHONPATH=. uv run lerobot-eval --env.discover_packages_path=vla3dsg.envs --env.type=libero_vla3dsg ...`
+  - `run_eval.py` はこの指定を自動で行う。`lerobot-eval` を直接使う場合は、リポジトリのルートで `PYTHONPATH=. uv run lerobot-eval --env.discover_packages_path=vla3dsg.modules.envs --env.type=libero_vla3dsg ...`
 - 評価では MolmoAct2 の指示文の正規化を切り（`--policy.normalize_language=false`）、元の指示文だけを `prompting/prompt_condition.py` で正規化する。SG のテキスト（JSON の括弧など）を壊さないため。系列長の上限も `--policy.max_sequence_length=1024` に広げる（`settings.molmoact2_eval_args` で自動）
 - LeRobot の import は絶対 import（`from lerobot.module import X`）を使う
 

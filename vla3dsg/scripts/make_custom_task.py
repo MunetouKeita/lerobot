@@ -43,7 +43,7 @@ from libero.libero import benchmark, get_libero_path  # noqa: E402
 from libero.libero.envs import OffScreenRenderEnv  # noqa: E402
 from PIL import Image  # noqa: E402
 
-from vla3dsg.envs.custom_task_builder import (  # noqa: E402
+from vla3dsg.modules.envs.custom_task_builder import (  # noqa: E402
     add_object,
     body_positions,
     remove_object,
@@ -55,7 +55,7 @@ from vla3dsg.envs.custom_task_builder import (  # noqa: E402
     visibility,
     visible_after_wait,
 )
-from vla3dsg.visualization.scene_overview import render_overview  # noqa: E402
+from vla3dsg.modules.visualization.scene_overview import render_overview  # noqa: E402
 
 
 def main() -> None:

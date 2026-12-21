@@ -11,8 +11,8 @@ from libero.libero.envs import OffScreenRenderEnv
 from robosuite.utils.errors import RandomizationError
 
 from vla3dsg.config import settings
-from vla3dsg.scripted_demo.scripted import NOOP
-from vla3dsg.scene_graph.builder import _display_names, _support_relations
+from vla3dsg.modules.scripted_demo.scripted import NOOP
+from vla3dsg.modules.scene_graph.builder import _display_names, _support_relations
 
 CAMERAS = ["agentview", "robot0_eye_in_hand"]
 

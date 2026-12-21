@@ -8,7 +8,7 @@ import draccus
 from lerobot.envs.configs import EnvConfig, LiberoEnv
 
 from vla3dsg.config import settings
-from vla3dsg.envs.custom_suites import custom_suite_max_steps
+from vla3dsg.modules.envs.custom_suites import custom_suite_max_steps
 
 
 @EnvConfig.register_subclass("libero_vla3dsg")

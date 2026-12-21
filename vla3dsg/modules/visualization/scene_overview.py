@@ -8,8 +8,8 @@ import torch
 from PIL import Image, ImageDraw, ImageFont
 
 from vla3dsg.config import settings
-from vla3dsg.scripted_demo.scripted import settle
-from vla3dsg.envs.custom_task_builder import make_env
+from vla3dsg.modules.scripted_demo.scripted import settle
+from vla3dsg.modules.envs.custom_task_builder import make_env
 
 CAMERAS = {
     "agentview": "agentview (policy input)",
