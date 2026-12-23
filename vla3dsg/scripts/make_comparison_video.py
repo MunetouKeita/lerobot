@@ -21,6 +21,9 @@ SG なし、自作デモだけ、指示に従わない例）は "#6B7280"（灰�
                  "videos": [{"caption": "＋SG", "result": "成功", "path": "results/s0-goal/shuffle/base_short/videos/.../eval_episode_4.mp4",
                              "target": {"suite": "vla3dsg_goal", "task_id": 1, "episode": 4}}]}]}
 
+"result_tag": true のとき、結果は動画の下に角丸で塗りつぶしたタグ（「○ 成功」「× 失敗」）で出し、右上のバッジは出さない。
+"last_png" にパス（vla3dsg/ からの相対パス）を書くと、最後のコマ（結果が分かる場面）を PNG でも保存する（スライドの表示画像用）。
+
 crop が "agentview" のとき、run_eval.py の動画（左が agentview、右が手首カメラ）の左半分だけを使い、上端に焼き込まれた
 カメラ名を切り落とす。"left" のときは、左半分だけを使う（カメラ名のない動画。例: generate_demos.py --check の動画）。
 crop は動画ごとにも指定できる（videos の要素の "crop"）。
@@ -119,6 +122,15 @@ def badge(draw: ImageDraw.ImageDraw, tx: int, ty: int, result: str) -> None:
     draw.text((cx, cy), RESULT_MARKS[result], font=font(28), fill="white", anchor="mm")
 
 
+def result_tag(draw: ImageDraw.ImageDraw, tx: int, y: int, result: str) -> None:
+    """動画の下の中央に、角丸で塗りつぶした結果のタグ（「○ 成功」「× 失敗」）を出す。"""
+    text, f = f"{RESULT_MARKS[result]} {result}", font(24)
+    w, h = draw.textlength(text, font=f) + 32, 40
+    x0 = tx + (TILE - w) / 2
+    draw.rounded_rectangle([x0, y, x0 + w, y + h], radius=h / 2, fill=RESULT_COLORS[result])
+    draw.text((x0 + w / 2, y + h / 2), text, font=f, fill="white", anchor="mm")
+
+
 def centered(draw: ImageDraw.ImageDraw, x0: int, x1: int, y: int, text: str, f: ImageFont.FreeTypeFont, fill) -> None:
     draw.text(((x0 + x1 - draw.textlength(text, font=f)) / 2, y), text, font=f, fill=fill)
 
@@ -176,7 +188,8 @@ def main() -> None:
             tx = x0 + BORDER + PAD + i * (TILE + GAP)
             ty = top + BORDER + PAD
             tile_pos.append((tx, ty))
-            centered(draw, tx, tx + TILE, ty + TILE + 6, v["caption"], font(24), COLORS["text"])
+            if v.get("caption"):
+                centered(draw, tx, tx + TILE, ty + TILE + 6, v["caption"], font(24), COLORS["text"])
 
     clips = [c for g in groups for c in g]
     video = []
@@ -189,8 +202,11 @@ def main() -> None:
                 (cx, cy), _ = circles[id(v)]
                 dashed_circle(d, (tx + cx, ty + cy), TARGET_R, COLORS["proposed"])
             if t >= len(frames) - 1:  # 動画が終わったら結果を出す
-                centered(d, tx, tx + TILE, ty + TILE + 34, v["result"], font(24), RESULT_COLORS[v["result"]])
-            if t >= n_total - n_badge:
+                if layout.get("result_tag"):
+                    result_tag(d, tx, ty + TILE + 14, v["result"])
+                else:
+                    centered(d, tx, tx + TILE, ty + TILE + 34, v["result"], font(24), RESULT_COLORS[v["result"]])
+            if t >= n_total - n_badge and not layout.get("result_tag"):
                 badge(d, tx, ty, v["result"])
         video.append(np.asarray(frame))
 
@@ -200,6 +216,11 @@ def main() -> None:
     arr = np.stack(video)[:, : height // 2 * 2, : width // 2 * 2]
     iio.imwrite(out, arr, fps=settings.LIBERO_CONTROL_FPS, codec="libx264", plugin="pyav")
     print(f"saved: {out}（{len(video)} フレーム、{len(clips)} 本）")
+    if layout.get("last_png"):
+        png = settings.VLA3DSG_DIR / layout["last_png"]
+        png.parent.mkdir(parents=True, exist_ok=True)
+        Image.fromarray(arr[-1]).save(png)
+        print(f"saved: {png}")
 
 
 if __name__ == "__main__":
