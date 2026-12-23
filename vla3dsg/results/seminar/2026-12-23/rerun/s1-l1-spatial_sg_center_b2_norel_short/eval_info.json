@@ -1,0 +1,94 @@
+{
+  "per_task": [
+    {
+      "task_group": "vla3dsg_spatial",
+      "task_id": 1,
+      "metrics": {
+        "sum_rewards": [
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "max_rewards": [
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "successes": [
+          true,
+          false,
+          false,
+          true,
+          true,
+          true
+        ],
+        "video_paths": [
+          "/home/munetou/lerobot/vla3dsg/results/seminar/2026-12-23/rerun/s1-l1-spatial_sg_center_b2_norel_short/videos/vla3dsg_spatial_1/eval_episode_0.mp4",
+          "/home/munetou/lerobot/vla3dsg/results/seminar/2026-12-23/rerun/s1-l1-spatial_sg_center_b2_norel_short/videos/vla3dsg_spatial_1/eval_episode_1.mp4",
+          "/home/munetou/lerobot/vla3dsg/results/seminar/2026-12-23/rerun/s1-l1-spatial_sg_center_b2_norel_short/videos/vla3dsg_spatial_1/eval_episode_2.mp4",
+          "/home/munetou/lerobot/vla3dsg/results/seminar/2026-12-23/rerun/s1-l1-spatial_sg_center_b2_norel_short/videos/vla3dsg_spatial_1/eval_episode_3.mp4",
+          "/home/munetou/lerobot/vla3dsg/results/seminar/2026-12-23/rerun/s1-l1-spatial_sg_center_b2_norel_short/videos/vla3dsg_spatial_1/eval_episode_4.mp4",
+          "/home/munetou/lerobot/vla3dsg/results/seminar/2026-12-23/rerun/s1-l1-spatial_sg_center_b2_norel_short/videos/vla3dsg_spatial_1/eval_episode_5.mp4"
+        ],
+        "predicted_video_paths": []
+      },
+      "n_episodes": 6,
+      "n_success": 4,
+      "pc_success": 66.66666666666667,
+      "pc_success_ci95": [
+        29.999331513839213,
+        90.32285888942197
+      ]
+    }
+  ],
+  "per_group": {
+    "vla3dsg_spatial": {
+      "avg_sum_reward": 0.6666666666666666,
+      "avg_max_reward": 0.6666666666666666,
+      "pc_success": 66.66666666666666,
+      "n_episodes": 6,
+      "n_success": 4,
+      "pc_success_ci95": [
+        29.999331513839213,
+        90.32285888942197
+      ],
+      "video_paths": [
+        "/home/munetou/lerobot/vla3dsg/results/seminar/2026-12-23/rerun/s1-l1-spatial_sg_center_b2_norel_short/videos/vla3dsg_spatial_1/eval_episode_0.mp4",
+        "/home/munetou/lerobot/vla3dsg/results/seminar/2026-12-23/rerun/s1-l1-spatial_sg_center_b2_norel_short/videos/vla3dsg_spatial_1/eval_episode_1.mp4",
+        "/home/munetou/lerobot/vla3dsg/results/seminar/2026-12-23/rerun/s1-l1-spatial_sg_center_b2_norel_short/videos/vla3dsg_spatial_1/eval_episode_2.mp4",
+        "/home/munetou/lerobot/vla3dsg/results/seminar/2026-12-23/rerun/s1-l1-spatial_sg_center_b2_norel_short/videos/vla3dsg_spatial_1/eval_episode_3.mp4",
+        "/home/munetou/lerobot/vla3dsg/results/seminar/2026-12-23/rerun/s1-l1-spatial_sg_center_b2_norel_short/videos/vla3dsg_spatial_1/eval_episode_4.mp4",
+        "/home/munetou/lerobot/vla3dsg/results/seminar/2026-12-23/rerun/s1-l1-spatial_sg_center_b2_norel_short/videos/vla3dsg_spatial_1/eval_episode_5.mp4"
+      ],
+      "predicted_video_paths": []
+    }
+  },
+  "overall": {
+    "avg_sum_reward": 0.6666666666666666,
+    "avg_max_reward": 0.6666666666666666,
+    "pc_success": 66.66666666666666,
+    "n_episodes": 6,
+    "n_success": 4,
+    "pc_success_ci95": [
+      29.999331513839213,
+      90.32285888942197
+    ],
+    "eval_s": 130.56058955192566,
+    "eval_ep_s": 21.760098377863567,
+    "video_paths": [
+      "/home/munetou/lerobot/vla3dsg/results/seminar/2026-12-23/rerun/s1-l1-spatial_sg_center_b2_norel_short/videos/vla3dsg_spatial_1/eval_episode_0.mp4",
+      "/home/munetou/lerobot/vla3dsg/results/seminar/2026-12-23/rerun/s1-l1-spatial_sg_center_b2_norel_short/videos/vla3dsg_spatial_1/eval_episode_1.mp4",
+      "/home/munetou/lerobot/vla3dsg/results/seminar/2026-12-23/rerun/s1-l1-spatial_sg_center_b2_norel_short/videos/vla3dsg_spatial_1/eval_episode_2.mp4",
+      "/home/munetou/lerobot/vla3dsg/results/seminar/2026-12-23/rerun/s1-l1-spatial_sg_center_b2_norel_short/videos/vla3dsg_spatial_1/eval_episode_3.mp4",
+      "/home/munetou/lerobot/vla3dsg/results/seminar/2026-12-23/rerun/s1-l1-spatial_sg_center_b2_norel_short/videos/vla3dsg_spatial_1/eval_episode_4.mp4",
+      "/home/munetou/lerobot/vla3dsg/results/seminar/2026-12-23/rerun/s1-l1-spatial_sg_center_b2_norel_short/videos/vla3dsg_spatial_1/eval_episode_5.mp4"
+    ],
+    "predicted_video_paths": []
+  }
+}

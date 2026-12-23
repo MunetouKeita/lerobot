@@ -1,0 +1,14 @@
+{
+ "out": "results/seminar/2026-12-23/videos/center_b2_123.mp4",
+ "last_png": "results/seminar/2026-12-23/videos/center_b2_123_last.png",
+ "crop": "agentview",
+ "result_tag": true,
+ "groups": [
+  {"label": "① 自然言語の指示", "color": "#6B7280",
+   "videos": [{"caption": "", "result": "成功",
+               "path": "results/s1-l1-spatial-human/base/step003000/center_b2/base/videos/vla3dsg_spatial_1/eval_episode_5.mp4"}]},
+  {"label": "③ 位置関係なし＋SG", "color": "#85023E",
+   "videos": [{"caption": "", "result": "成功",
+               "path": "results/seminar/2026-12-23/rerun/s1-l1-spatial_sg_center_b2_norel_short/videos/vla3dsg_spatial_1/eval_episode_5.mp4"}]}
+ ]
+}
