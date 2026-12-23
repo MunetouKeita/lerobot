@@ -242,6 +242,15 @@ PROMPT_CONDITIONS["norel_next_wrong"] = "norel + もう一方の同じ種類の�
 # 関係と物体の組み合わせ（s1-l3-spatial。レベル 3）
 PROMPT_CONDITIONS["norel_rel"] = "norel + 元の指示文の関係（on / next to）で、対象が乗っている物体か隣の物体を書いた SG"
 PROMPT_CONDITIONS["norel_rel_wrong"] = "norel + 同じ関係で相手の物体を入れ替えた SG（もう一方のボウルを表す。norel_rel の対照）"
+# SG の形式の説明を指示文の前に加えた条件（④。2026-12-23 の ML ゼミの質問「三つ組の形式を in-context で説明していないのか」への対応）
+# 説明の例には、どのシーンにもない物体を使う（シーンにある三つ組を例にすると、その答えへの手がかりになるため）
+PROMPT_SG_FORMAT_NOTE = (
+    "Scene information lists (object, relation, object) triples that describe spatial relations between objects. "
+    "For example, (red mug, on, shelf) means the red mug is on the shelf."
+)
+for _c in ("norel_next", "norel_next_wrong", "norel_rel", "norel_rel_wrong"):
+    _fmt = _c.replace("_wrong", "") + "_fmt" + ("_wrong" if _c.endswith("_wrong") else "")
+    PROMPT_CONDITIONS[_fmt] = "SG の形式の説明（PROMPT_SG_FORMAT_NOTE）+ " + PROMPT_CONDITIONS[_c]
 # 位置関係を外す書き換え（正規化した指示文に順に当て、最初に一致したものを使う。一致しなければエラー）
 NOREL_PATTERNS = [
     (r"^pick up the black bowl .+ and place it on the plate$", "pick up the black bowl and place it on the plate"),

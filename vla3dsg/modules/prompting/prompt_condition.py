@@ -70,7 +70,8 @@ def compose_prompt(instruction: str, condition: str, env: Any) -> str:
         given = build_next_to_scene_graph(env, wrong=condition.endswith("_wrong"))
     else:
         given = build_wrong_scene_graph(env) if condition.endswith("_wrong") else build_relevant_scene_graph(env)
-    return f"{base}. {settings.PROMPT_SG_LABEL}: {textify.to_triples(given)}"
+    prompt = f"{base}. {settings.PROMPT_SG_LABEL}: {textify.to_triples(given)}"
+    return f"{settings.PROMPT_SG_FORMAT_NOTE} {prompt}" if "_fmt" in condition else prompt
 
 
 def install(condition: str) -> None:

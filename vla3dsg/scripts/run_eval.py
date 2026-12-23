@@ -58,6 +58,19 @@ class _Tee:
         return getattr(self.stream, name)
 
 
+def install_init_offset(offset: int) -> None:
+    """LiberoEnv が使う初期状態の番号を offset だけずらす（エピソード i は offset + i 番の初期状態）。"""
+    from lerobot.envs.libero import LiberoEnv
+
+    orig_init = LiberoEnv.__init__
+
+    def init_with_offset(self: LiberoEnv, *args: Any, **kwargs: Any) -> None:
+        orig_init(self, *args, **kwargs)
+        self.init_state_id += offset
+
+    LiberoEnv.__init__ = init_with_offset
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--name", required=True, help="results/ 以下の保存先（例: prep-baseline）")
@@ -74,10 +87,21 @@ def main() -> None:
         help="指示文の条件（settings.PROMPT_CONDITIONS）",
     )
     parser.add_argument(
+        "--save-all-videos", action="store_true", help="--annotated-video で、成功も含めて全エピソードの動画を保存する"
+    )
+    parser.add_argument(
+        "--init-offset",
+        type=int,
+        default=0,
+        help="初期状態をこの番号から使う（評価用とテスト用の初期状態を分けるため。テスト用は 0 番から）",
+    )
+    parser.add_argument(
         "--policy-path", help="追加学習したチェックポイント（<出力先>/checkpoints/<ステップ>/pretrained_model）。省略時は元の MolmoAct2"
     )
     args = parser.parse_args()
 
+    if args.save_all_videos:
+        settings.VIDEO_SAVE_FIRST_N = 10**9
     suites = args.suite.split(",")
     if args.task_ids:
         task_ids = args.task_ids
@@ -85,6 +109,13 @@ def main() -> None:
         task_ids = list(range(len(_get_suite(suites[0]).tasks)))
     else:
         sys.exit("複数スイートでは --task-ids を指定すること")
+    if args.init_offset:
+        # 初期状態の数を超えると LeRobot は先頭に戻って使うため（テスト用と重なる）、足りなければ止める
+        for suite in suites:
+            for t in task_ids:
+                n_init = len(_get_suite(suite).get_task_init_states(t))
+                if args.init_offset + args.n_episodes > n_init:
+                    sys.exit(f"{suite} のタスク {t} の初期状態は {n_init} 個で、{args.init_offset} 番から {args.n_episodes} 本は使えない")
     res_dir = settings.RESULTS_DIR / args.name
     if res_dir.exists():
         sys.exit(f"{res_dir} は既に存在する。別の --name を指定すること")
@@ -100,6 +131,7 @@ def main() -> None:
         "suite": args.suite,
         "task_ids": task_ids,
         "n_episodes_per_task": args.n_episodes,
+        "init_offset": args.init_offset,
         "prompt_condition": args.prompt_condition,
         "prompt_condition_desc": settings.PROMPT_CONDITIONS[args.prompt_condition],
         "annotated_video": args.annotated_video,
@@ -115,6 +147,8 @@ def main() -> None:
         "lerobot_eval_args": eval_args,
     }
 
+    if args.init_offset:
+        install_init_offset(args.init_offset)
     prompt_condition.install(args.prompt_condition)
     if args.annotated_video:
         rollout_video.install()
