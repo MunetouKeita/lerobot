@@ -21,7 +21,7 @@
       "visibility": {
         "target": "akita_black_bowl_1",
         "occluder": null,
-        "n_init": 20,
+        "n_init": 30,
         "n_rejected": 33,
         "target_position_last": [
           -0.086,
@@ -54,7 +54,7 @@
       "visibility": {
         "target": "akita_black_bowl_2",
         "occluder": null,
-        "n_init": 20,
+        "n_init": 30,
         "n_rejected": 33,
         "target_position_last": [
           0.01,
@@ -87,8 +87,8 @@
       "visibility": {
         "target": "akita_black_bowl_1",
         "occluder": null,
-        "n_init": 20,
-        "n_rejected": 76,
+        "n_init": 30,
+        "n_rejected": 108,
         "target_position_last": [
           -0.091,
           -0.002,
@@ -120,7 +120,7 @@
       "visibility": {
         "target": "akita_black_bowl_2",
         "occluder": null,
-        "n_init": 20,
+        "n_init": 30,
         "n_rejected": 76,
         "target_position_last": [
           0.005,
@@ -153,8 +153,8 @@
       "visibility": {
         "target": "akita_black_bowl_1",
         "occluder": null,
-        "n_init": 20,
-        "n_rejected": 17,
+        "n_init": 30,
+        "n_rejected": 24,
         "target_position_last": [
           -0.093,
           -0.016,
@@ -186,8 +186,8 @@
       "visibility": {
         "target": "akita_black_bowl_2",
         "occluder": null,
-        "n_init": 20,
-        "n_rejected": 17,
+        "n_init": 30,
+        "n_rejected": 24,
         "target_position_last": [
           -0.168,
           0.331,
@@ -219,8 +219,8 @@
       "visibility": {
         "target": "akita_black_bowl_1",
         "occluder": null,
-        "n_init": 20,
-        "n_rejected": 32,
+        "n_init": 30,
+        "n_rejected": 62,
         "target_position_last": [
           -0.079,
           0.0,
@@ -252,8 +252,8 @@
       "visibility": {
         "target": "akita_black_bowl_2",
         "occluder": null,
-        "n_init": 20,
-        "n_rejected": 32,
+        "n_init": 30,
+        "n_rejected": 62,
         "target_position_last": [
           -0.169,
           0.314,
@@ -285,7 +285,7 @@
       "visibility": {
         "target": "akita_black_bowl_1",
         "occluder": null,
-        "n_init": 20,
+        "n_init": 30,
         "n_rejected": 74,
         "target_position_last": [
           -0.089,
@@ -318,7 +318,7 @@
       "visibility": {
         "target": "akita_black_bowl_2",
         "occluder": null,
-        "n_init": 20,
+        "n_init": 30,
         "n_rejected": 74,
         "target_position_last": [
           -0.058,
@@ -351,7 +351,7 @@
       "visibility": {
         "target": "akita_black_bowl_1",
         "occluder": null,
-        "n_init": 20,
+        "n_init": 30,
         "n_rejected": 156,
         "target_position_last": [
           -0.083,
@@ -384,8 +384,8 @@
       "visibility": {
         "target": "akita_black_bowl_2",
         "occluder": null,
-        "n_init": 20,
-        "n_rejected": 156,
+        "n_init": 30,
+        "n_rejected": 228,
         "target_position_last": [
           -0.058,
           0.192,
@@ -417,8 +417,8 @@
       "visibility": {
         "target": "akita_black_bowl_1",
         "occluder": null,
-        "n_init": 20,
-        "n_rejected": 18,
+        "n_init": 30,
+        "n_rejected": 22,
         "target_position_last": [
           -0.066,
           -0.01,
@@ -450,8 +450,8 @@
       "visibility": {
         "target": "akita_black_bowl_2",
         "occluder": null,
-        "n_init": 20,
-        "n_rejected": 18,
+        "n_init": 30,
+        "n_rejected": 22,
         "target_position_last": [
           0.125,
           -0.068,
@@ -483,8 +483,8 @@
       "visibility": {
         "target": "akita_black_bowl_1",
         "occluder": null,
-        "n_init": 20,
-        "n_rejected": 27,
+        "n_init": 30,
+        "n_rejected": 38,
         "target_position_last": [
           -0.092,
           0.003,
@@ -516,8 +516,8 @@
       "visibility": {
         "target": "akita_black_bowl_2",
         "occluder": null,
-        "n_init": 20,
-        "n_rejected": 27,
+        "n_init": 30,
+        "n_rejected": 38,
         "target_position_last": [
           0.147,
           -0.067,
@@ -549,8 +549,8 @@
       "visibility": {
         "target": "akita_black_bowl_1",
         "occluder": null,
-        "n_init": 20,
-        "n_rejected": 36,
+        "n_init": 30,
+        "n_rejected": 49,
         "target_position_last": [
           -0.174,
           0.305,
@@ -582,8 +582,8 @@
       "visibility": {
         "target": "akita_black_bowl_2",
         "occluder": null,
-        "n_init": 20,
-        "n_rejected": 36,
+        "n_init": 30,
+        "n_rejected": 49,
         "target_position_last": [
           -0.056,
           0.219,
@@ -615,8 +615,8 @@
       "visibility": {
         "target": "akita_black_bowl_1",
         "occluder": null,
-        "n_init": 20,
-        "n_rejected": 36,
+        "n_init": 30,
+        "n_rejected": 49,
         "target_position_last": [
           -0.174,
           0.305,
@@ -648,8 +648,8 @@
       "visibility": {
         "target": "akita_black_bowl_2",
         "occluder": null,
-        "n_init": 20,
-        "n_rejected": 36,
+        "n_init": 30,
+        "n_rejected": 49,
         "target_position_last": [
           -0.056,
           0.219,
