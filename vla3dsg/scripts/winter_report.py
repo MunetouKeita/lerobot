@@ -109,7 +109,7 @@ def main() -> None:
 
             def both(step: str | None) -> str:
                 a = test(step, cond, train_names)
-                return a if not held_names else f"{a} | {test(step, cond, held_names)}"
+                return a if not held_names else f"{a} \\| {test(step, cond, held_names)}"
 
             wrong = test(best, f"{cond}_wrong", held_names) if held_names and model != "base" else "—"
             nosg = test(best, "norel", held_names) if held_names and model != "base" else "—"
